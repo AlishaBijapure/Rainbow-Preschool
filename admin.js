@@ -474,6 +474,158 @@ function applyFilters() {
     }
 }
 
+function printDashboardReport() {
+    const classFilter = getValue('filterClass') || 'All';
+    const pendingFilter = Boolean(document.getElementById('filterPending')?.checked);
+    const customFilter = Boolean(document.getElementById('filterCustom')?.checked);
+    const concessionFilter = Boolean(document.getElementById('filterConcession')?.checked);
+    const searchFilter = getValue('searchName').toLowerCase().trim();
+    const activeYear = getActiveYear();
+
+    const classOrder = { Playgroup: 1, Nursery: 2, LKG: 3, UKG: 4 };
+
+    const rows = [];
+    let grandPaid = 0;
+    let grandBalance = 0;
+
+    currentStudents.forEach(student => {
+        const fullName = `${student.firstName || ''} ${student.lastName || ''}`.trim();
+        if (searchFilter && !fullName.toLowerCase().includes(searchFilter)) return;
+        if (classFilter !== 'All' && student.classAdmitted !== classFilter) return;
+        if (customFilter && student.admissionType !== 'Custom') return;
+        if (concessionFilter && !(Number(student.fees?.concession) > 0)) return;
+
+        const baseFee = Number(student.fees?.baseFeeAtAdmission) || 0;
+        const concession = Number(student.fees?.concession) || 0;
+        const totalPaid = student.fees?.installments?.reduce((sum, inst) => sum + Number(inst.amountPaid || 0), 0) || 0;
+        const netFee = baseFee - concession;
+        const balance = netFee - totalPaid;
+
+        if (pendingFilter && balance <= 0) return;
+
+        rows.push({
+            fullName,
+            classAdmitted: student.classAdmitted || '-',
+            totalPaid,
+            balance
+        });
+
+        grandPaid += totalPaid;
+        grandBalance += balance;
+    });
+
+    if (rows.length === 0) {
+        alert('No students match the current Dashboard selection to print.');
+        return;
+    }
+
+    rows.sort((a, b) => {
+        if (classFilter === 'All') {
+            const ca = classOrder[a.classAdmitted] || 99;
+            const cb = classOrder[b.classAdmitted] || 99;
+            if (ca !== cb) return ca - cb;
+        }
+        return a.fullName.localeCompare(b.fullName, 'en', { sensitivity: 'base' });
+    });
+
+    const showClassColumn = classFilter === 'All';
+    const classHeading = showClassColumn ? 'All Classes' : `${classFilter} Class`;
+    const printedOn = new Date().toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+    });
+
+    const activeFilterTags = [];
+    if (pendingFilter) activeFilterTags.push('Only Fees Pending');
+    if (customFilter) activeFilterTags.push('Custom Admissions');
+    if (concessionFilter) activeFilterTags.push('Concession Students');
+    if (searchFilter) activeFilterTags.push(`Search: "${getValue('searchName').trim()}"`);
+
+    const filterSummary = activeFilterTags.length > 0 ? activeFilterTags.join(' · ') : 'All Matching Students';
+
+    const rowsHtml = rows
+        .map((r, idx) => `
+            <tr>
+                <td class="col-num">${idx + 1}</td>
+                <td>${escapeHtml(r.fullName)}</td>
+                ${showClassColumn ? `<td>${escapeHtml(r.classAdmitted)}</td>` : ''}
+                <td class="col-money dp-paid">${escapeHtml(formatCurrency(r.totalPaid))}</td>
+                <td class="col-money ${r.balance > 0 ? 'dp-due' : 'dp-clear'}">${escapeHtml(formatCurrency(r.balance))}</td>
+            </tr>
+        `)
+        .join('');
+
+    const totalColspan = showClassColumn ? 3 : 2;
+
+    const printContainer = document.getElementById('dashboardPrintReport');
+    if (!printContainer) return;
+
+    printContainer.innerHTML = `
+        <div class="dp-header">
+            <div class="dp-brand">
+                <img src="assets/images/Rainbow Preschool Logo.webp" alt="Rainbow Preschool Logo">
+                <div>
+                    <h1>Rainbow Preschool</h1>
+                    <p>58, Sahara Nagar, Solapur · +91 99221 22862</p>
+                </div>
+            </div>
+            <div class="dp-report-title">
+                <h2>Student Fee Report — ${escapeHtml(classHeading)}</h2>
+                <span>Printed on ${escapeHtml(printedOn)}</span>
+            </div>
+        </div>
+
+        <div class="dp-meta-bar">
+            <span>Academic Year: ${escapeHtml(activeYear)}</span>
+            <span>·</span>
+            <span>Class: ${escapeHtml(classFilter === 'All' ? 'All Classes' : classFilter)}</span>
+            <span>·</span>
+            <span>Filter: ${escapeHtml(filterSummary)}</span>
+            <span>·</span>
+            <span>Students: ${rows.length}</span>
+        </div>
+
+        <table class="dp-table">
+            <thead>
+                <tr>
+                    <th class="col-num">#</th>
+                    <th>Child Name</th>
+                    ${showClassColumn ? '<th>Class</th>' : ''}
+                    <th class="col-money">Fee Paid</th>
+                    <th class="col-money">Balance Left</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${rowsHtml}
+                <tr class="dp-total-row">
+                    <td colspan="${totalColspan}" style="text-align: right;">Total (${rows.length} Students)</td>
+                    <td class="col-money dp-paid">${escapeHtml(formatCurrency(grandPaid))}</td>
+                    <td class="col-money ${grandBalance > 0 ? 'dp-due' : 'dp-clear'}">${escapeHtml(formatCurrency(grandBalance))}</td>
+                </tr>
+            </tbody>
+        </table>
+    `;
+
+    const originalTitle = document.title;
+    const safeClassSlug = (classFilter === 'All' ? 'All_Classes' : classFilter).replace(/\s+/g, '_');
+    document.title = `Rainbow_Preschool_Fee_List_${safeClassSlug}_${activeYear}`;
+    document.body.classList.add('printing-dashboard-report');
+
+    let cleanedUp = false;
+    const cleanup = () => {
+        if (cleanedUp) return;
+        cleanedUp = true;
+        document.body.classList.remove('printing-dashboard-report');
+        document.title = originalTitle;
+        window.removeEventListener('afterprint', cleanup);
+    };
+
+    window.addEventListener('afterprint', cleanup);
+    window.print();
+    setTimeout(cleanup, 1500);
+}
+
 function toggleCustomAdmission() {
     const isCustom = document.getElementById('sIsCustom')?.checked;
     const fieldsDiv = document.getElementById('customAdmissionFields');

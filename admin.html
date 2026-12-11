@@ -13,7 +13,7 @@
     
     <link rel="icon" type="image/webp" href="assets/images/Rainbow Preschool Logo.webp">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="admin.css?v=2.5">
+    <link rel="stylesheet" href="admin.css?v=2.6">
 </head>
 <body>
     <div id="sidebarOverlay" class="sidebar-overlay" hidden></div>
@@ -87,7 +87,12 @@
                 <div class="card">
                     <div class="card-header">
                         <h3>Enrolled Students <span id="studentCountBadge" class="badge" style="background: rgba(157, 113, 232, 0.1); color: var(--purple); font-size: 0.8rem; margin-left: 10px; padding: 4px 10px;">0 Selected</span></h3>
-                        <button class="btn btn-sm btn-primary" onclick="switchTab('add-student')">New Admission</button>
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <button type="button" class="btn btn-sm btn-outline" onclick="printDashboardReport()" style="display: inline-flex; align-items: center; gap: 6px;">
+                                <span class="material-symbols-rounded" style="font-size: 18px;">print</span> Print Fee List
+                            </button>
+                            <button class="btn btn-sm btn-primary" onclick="switchTab('add-student')">New Admission</button>
+                        </div>
                     </div>
                     <div class="filters-bar" style="display: flex; gap: 15px; margin-bottom: 20px; align-items: center; background: var(--bg-light); padding: 15px; border-radius: var(--radius-md); flex-wrap: wrap;">
                         <div class="input-group" style="margin-bottom: 0; flex: 1; min-width: 250px;">
@@ -843,7 +848,10 @@
         </div>
     </div>
 
+    <!-- Printable Dashboard Fee Status Sheet -->
+    <div id="dashboardPrintReport" class="dashboard-print-sheet" aria-hidden="true"></div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
-    <script src="admin.js?v=2.19"></script>
+    <script src="admin.js?v=2.20"></script>
 </body>
 </html>

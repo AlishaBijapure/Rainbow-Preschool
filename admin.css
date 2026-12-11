@@ -772,11 +772,21 @@ tbody tr td button {
     display: flex;
 }
 
+.dashboard-print-sheet {
+    display: none;
+}
+
 @media print {
+    @page {
+        margin: 12mm;
+    }
+
     body > * {
         display: none !important;
     }
-    body > #receiptDetailsModal {
+
+    /* Default receipt printing */
+    body:not(.printing-dashboard-report) > #receiptDetailsModal {
         display: block !important;
         position: absolute !important;
         left: 0 !important;
@@ -786,6 +796,21 @@ tbody tr td button {
         background: none !important;
         background-color: transparent !important;
     }
+
+    /* Dashboard Fee Report printing */
+    body.printing-dashboard-report {
+        background: #ffffff !important;
+        color: #0f172a !important;
+    }
+
+    body.printing-dashboard-report > #dashboardPrintReport {
+        display: block !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
     #receiptDetailsModal .modal-content {
         border: none !important;
         box-shadow: none !important;
@@ -803,6 +828,144 @@ tbody tr td button {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
     }
+}
+
+/* Dashboard Print Report Layout */
+.dp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid #0f172a;
+}
+
+.dp-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dp-brand img {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.dp-brand h1 {
+    font-family: 'Fredoka One', cursive, sans-serif;
+    font-size: 1.35rem;
+    margin: 0;
+    color: #0f172a;
+}
+
+.dp-brand p {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.dp-report-title {
+    text-align: right;
+}
+
+.dp-report-title h2 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin: 0;
+    color: #0f172a;
+}
+
+.dp-report-title span {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.dp-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 9px 14px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.dp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+}
+
+.dp-table thead {
+    display: table-header-group;
+}
+
+.dp-table th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 9px 12px;
+    border: 1px solid #0f172a;
+}
+
+.dp-table td {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.dp-table tbody tr:nth-child(even):not(.dp-total-row) {
+    background: #f8fafc;
+}
+
+.dp-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.dp-table .col-num {
+    width: 48px;
+    text-align: center;
+}
+
+.dp-table .col-money {
+    text-align: right;
+    white-space: nowrap;
+    width: 145px;
+}
+
+.dp-paid {
+    color: #15803d !important;
+    font-weight: 700 !important;
+}
+
+.dp-due {
+    color: #b91c1c !important;
+    font-weight: 700 !important;
+}
+
+.dp-clear {
+    color: #15803d !important;
+    font-weight: 700 !important;
+}
+
+.dp-total-row td {
+    background: #f1f5f9 !important;
+    border-top: 2px solid #0f172a !important;
+    font-weight: 800 !important;
+    font-size: 0.9rem;
+    padding: 10px 12px;
 }
 
 #editCelebrationModal .modal-content {

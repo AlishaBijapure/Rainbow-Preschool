@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rainbow Preschool - Where Learning Meets Play</title>
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/webp" href="assets/images/Rainbow Preschool Logo.webp">
     <link rel="apple-touch-icon" href="assets/images/Rainbow Preschool Logo.webp">
@@ -13,19 +13,22 @@
         content="Rainbow Preschool offers a vibrant, safe, and engaging environment for your child's early education in Solapur. Schedule a visit today!">
 
     <!-- SEO Meta Tags -->
-    <meta name="keywords" content="Rainbow Preschool, Preschool Solapur, Kindergarten Solapur, Playgroup Solapur, Best Nursery Solapur">
+    <meta name="keywords"
+        content="Rainbow Preschool, Preschool Solapur, Kindergarten Solapur, Playgroup Solapur, Best Nursery Solapur">
     <meta name="author" content="Rainbow Preschool">
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Rainbow Preschool - Where Learning Meets Play">
-    <meta property="og:description" content="Rainbow Preschool offers a vibrant, safe, and engaging environment for your child's early education in Solapur.">
+    <meta property="og:description"
+        content="Rainbow Preschool offers a vibrant, safe, and engaging environment for your child's early education in Solapur.">
     <meta property="og:image" content="assets/images/Rainbow Preschool Logo.webp">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:title" content="Rainbow Preschool - Where Learning Meets Play">
-    <meta property="twitter:description" content="Rainbow Preschool offers a vibrant, safe, and engaging environment for your child's early education in Solapur.">
+    <meta property="twitter:description"
+        content="Rainbow Preschool offers a vibrant, safe, and engaging environment for your child's early education in Solapur.">
     <meta property="twitter:image" content="assets/images/Rainbow Preschool Logo.webp">
 
 
@@ -61,7 +64,7 @@
         rel="stylesheet" />
 
 
-    <link rel="stylesheet" href="styles.css?v=9.0">
+    <link rel="stylesheet" href="styles.css?v=19.0">
 </head>
 
 <body>
@@ -69,7 +72,8 @@
     <header id="header">
         <div class="nav-container">
             <a href="#" class="logo" style="display: flex; align-items: center; gap: 10px;">
-                <img src="assets/images/Rainbow Preschool Logo.webp" alt="Rainbow Preschool Logo" style="height: 40px; width: auto; border-radius: 50%;">
+                <img src="assets/images/Rainbow Preschool Logo.webp" alt="Rainbow Preschool Logo"
+                    style="height: 40px; width: auto; border-radius: 50%;">
                 <span class="rainbow-text">Rainbow</span> Preschool
             </a>
             <button class="mobile-menu-toggle" aria-label="Toggle Menu">
@@ -79,8 +83,9 @@
                 <a href="#home">Home</a>
                 <a href="#about">About</a>
                 <a href="#academics">Programs</a>
+                <a href="#featured-activities">Activities</a>
+                <a href="#celebrations">Celebrations</a>
                 <a href="#admissions">Admissions</a>
-                <a href="#parents">Parents</a>
                 <a href="#infrastructure">Facilities</a>
                 <a href="#enquiry" class="nav-cta">Enroll Now</a>
             </nav>
@@ -88,216 +93,448 @@
     </header>
 
     <main>
-        <!-- 1. Hero Section -->
-        <section id="home" class="hero">
-            <!-- Double logo layering for smooth transition: back is z-index 1, front is z-index 4 -->
-            <img src="assets/images/Rainbow Preschool Logo.webp" alt="Rainbow Preschool Logo" class="hero-logo-bg hero-logo-back">
-            <img src="assets/images/Rainbow Preschool Logo.webp" alt="Rainbow Preschool Logo" class="hero-logo-bg hero-logo-front">
-            <img src="assets/images/—Pngtree—floating realistic clouds_8623463.webp" alt="Floating Clouds Decoration" class="hero-cloud-decor">
-            <div class="hero-wrapper">
-                <p>A <span class="text-pink">colourful</span>, <span class="text-blue">safe</span>, and <span class="text-green">happy</span> place for your child to grow, learn, and discover the world.</p>
-                <div class="hero-buttons">
-                    <a href="#admissions" class="btn btn-primary">Schedule a Visit</a>
-                    <a href="#about" class="btn btn-secondary">Learn More</a>
-                </div>
-            </div>
+        <!-- Step-Triggered Cinematic Video Story (8 Stops: Welcome -> Why Us -> About -> Playgroup -> Nursery -> LKG -> UKG -> Daily Life) -->
+        <div id="scroll-story" class="scroll-story">
+            <!-- Semantic targets for navbar links -->
+            <span id="home" class="story-anchor" data-stop-jump="0"></span>
+            <span id="usp" class="story-anchor" data-stop-jump="1"></span>
+            <span id="about" class="story-anchor" data-stop-jump="2"></span>
+            <span id="academics" class="story-anchor" data-stop-jump="3"></span>
+            <span id="day-in-life" class="story-anchor" data-stop-jump="7"></span>
 
-        </section>
+            <div class="scroll-stage">
+                <video id="scrollStoryVideo" class="scroll-video" src="assets/videos/rainbow-scroll.mp4" muted playsinline preload="auto"></video>
 
-        <!-- USP Section -->
-        <section id="usp" class="usp-section">
-            <div class="container">
-                <h2 class="section-title pencil-bg-title">Why Choose Us?</h2>
-                <div class="grid-3">
-                    <div class="card usp-card color-blue">
-                        <span class="material-symbols-rounded icon">palette</span>
-                        <h3>Creative Curriculum</h3>
-                        <p>We blend Montessori and play-way methods to nurture creativity and critical thinking.</p>
+                <!-- STOP 0 (0.05s) | WELCOME: Right-side compact hero card (exact placement preserved) -->
+                <section class="story-beat is-visible" data-stop="0">
+                    <div class="hero-dock vision-panel">
+                        <div class="hero-dock-copy">
+                            <span class="vision-eyebrow"><i class="dot-coral"></i> Solapur's Joyful Early Years Studio</span>
+                            <p>A <strong>colourful</strong>, <strong>safe</strong>, and <strong>happy</strong> place for your child to grow, learn, and discover the world.</p>
+                        </div>
+                        <div class="hero-dock-actions">
+                            <a href="#admissions" class="btn btn-primary btn-compact">Schedule a Visit</a>
+                            <button type="button" class="btn-scroll-hint js-next-stop">
+                                <span>Scroll Story</span>
+                                <span class="material-symbols-rounded">south</span>
+                            </button>
+                        </div>
                     </div>
-                    <div class="card usp-card color-yellow">
-                        <span class="material-symbols-rounded icon">health_and_safety</span>
-                        <h3>Unmatched Safety</h3>
-                        <p>CCTV surveillance, bio-metric entry, and strict hygiene protocols guarantee peace of mind.
-                        </p>
-                    </div>
-                    <div class="card usp-card color-green">
-                        <span class="material-symbols-rounded icon">diversity_1</span>
-                        <h3>Individual Attention</h3>
-                        <p>Low student-teacher ratios ensure every child receives personalized care and guidance.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+                </section>
 
-        <!-- 2. About Us -->
-        <section id="about" class="about-section">
-            <div class="container">
-                <h2 class="section-title pencil-bg-title">Nurturing Little Minds</h2>
-                <div class="two-col align-center">
-                    <div class="about-images">
-                        <!-- Placeholders for images -->
-                        <img src="assets/images/parrots.webp" alt="Kids Playing" class="tall-box"
-                            style="width: 100%; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-card);">
-                    </div>
-                    <div class="about-content-wrapper">
-                        <div class="about-content">
-                            <div class="about-block">
-                                <h3><span class="material-symbols-rounded icon-small">emoji_objects</span> Mission & Vision
-                                </h3>
-                                <p>To foster a lifelong love for learning in a secure, engaging environment, helping
-                                    students develop emotionally, socially, and cognitively.</p>
+                <!-- STOP 1 (4.45s) | WHY CHOOSE US -->
+                <section class="story-beat" data-stop="1">
+                    <aside class="vision-panel pos-top-left panel-usp">
+                        <span class="vision-eyebrow"><i class="dot-blue"></i> 01 · Why Choose Us</span>
+                        <h2 class="vision-heading">Crafted for Wonder &amp; Peace of Mind</h2>
+                        <div class="usp-mini-list">
+                            <div class="usp-mini-item is-highlighted">
+                                <span class="usp-mini-icon bg-tint-blue"><span class="material-symbols-rounded">palette</span></span>
+                                <div>
+                                    <h3>Creative Curriculum</h3>
+                                    <p>Montessori &amp; play-way methods nurturing curiosity.</p>
+                                </div>
                             </div>
-                            <div class="about-block">
-                                <h3><span class="material-symbols-rounded icon-small">record_voice_over</span> Founder's
-                                    Message</h3>
-                                <p><em>"Our goal is to be a second home for your child. We believe in building strong
-                                        foundations through joy, curiosity, and compassion."</em> – Principal</p>
+                            <div class="usp-mini-item is-highlighted">
+                                <span class="usp-mini-icon bg-tint-yellow"><span class="material-symbols-rounded">health_and_safety</span></span>
+                                <div>
+                                    <h3>Unmatched Safety</h3>
+                                    <p>CCTV, biometric entry &amp; strict daily hygiene.</p>
+                                </div>
+                            </div>
+                            <div class="usp-mini-item is-highlighted">
+                                <span class="usp-mini-icon bg-tint-green"><span class="material-symbols-rounded">diversity_1</span></span>
+                                <div>
+                                    <h3>Individual Attention</h3>
+                                    <p>Low ratios so every child feels truly seen.</p>
+                                </div>
                             </div>
                         </div>
+                    </aside>
+
+                    <div class="spatial-pin" style="left: 44%; top: 24%;">
+                        <span class="pin-pulse dot-green"></span>
+                        <span class="pin-label">1-on-1 Gentle Guidance</span>
+                    </div>
+                    <div class="spatial-pin" style="left: 78%; top: 43%;">
+                        <span class="pin-pulse dot-blue"></span>
+                        <span class="pin-label">Play-Way Creative Studio</span>
+                    </div>
+                    <div class="spatial-pin" style="left: 54%; top: 82%;">
+                        <span class="pin-pulse dot-yellow"></span>
+                        <span class="pin-label">Child-Safe Cushioned Zone</span>
+                    </div>
+                </section>
+
+                <!-- STOP 2 (7.65s) | ABOUT: NURTURING LITTLE MINDS -->
+                <section class="story-beat" data-stop="2">
+                    <aside class="vision-panel pos-top-left panel-narrow">
+                        <span class="vision-eyebrow"><i class="dot-pink"></i> 02 · Nurturing Little Minds</span>
+                        <h2 class="vision-heading">A Second Home Filled With Joy</h2>
+                        <p class="vision-body">We foster a lifelong love for learning in a secure, engaging environment—helping children blossom emotionally, socially, and cognitively.</p>
+                    </aside>
+
+                    <aside class="vision-panel pos-bottom-right panel-quote">
+                        <span class="vision-eyebrow"><i class="dot-coral"></i> Founder's Message</span>
+                        <blockquote>"We believe in building strong foundations through joy, curiosity, and compassion."</blockquote>
+                        <cite>— Principal, Rainbow Preschool</cite>
+                    </aside>
+                </section>
+
+                <!-- STOPS 3..6 | OUR PROGRAMS Top Stage Pill (shared across Playgroup -> Nursery -> LKG -> UKG) -->
+                <div id="programsStageBar" class="programs-stage-bar">
+                    <div class="programs-pill-bar vision-panel">
+                        <span class="programs-bar-label">03 · Our Programs</span>
+                        <div class="programs-step-pills">
+                            <button type="button" class="prog-step" data-stop-btn="3">Playgroup</button>
+                            <button type="button" class="prog-step" data-stop-btn="4">Nursery</button>
+                            <button type="button" class="prog-step" data-stop-btn="5">LKG</button>
+                            <button type="button" class="prog-step" data-stop-btn="6">UKG</button>
+                        </div>
                     </div>
                 </div>
+
+                <!-- STOP 3 (9.35s) | PLAYGROUP -->
+                <section class="story-beat" data-stop="3">
+                    <aside class="vision-panel pos-bottom-left panel-program accent-pink">
+                        <div class="program-meta">
+                            <span class="vision-badge badge-pink">2 – 2.5 Years</span>
+                            <span class="program-index">Stage 01 / 04</span>
+                        </div>
+                        <h3 class="vision-heading">Playgroup</h3>
+                        <p class="vision-body">Tactile sensory play, joyful social interaction, and early motor skills in a warm, cozy setup.</p>
+                    </aside>
+                    <div class="spatial-pin" style="left: 36%; top: 61%;">
+                        <span class="pin-pulse dot-pink"></span>
+                        <span class="pin-label">Tactile Sensory Play</span>
+                    </div>
+                </section>
+
+                <!-- STOP 4 (10.30s) | NURSERY -->
+                <section class="story-beat" data-stop="4">
+                    <aside class="vision-panel pos-bottom-right panel-program accent-blue">
+                        <div class="program-meta">
+                            <span class="vision-badge badge-blue">2.5 – 3.5 Years</span>
+                            <span class="program-index">Stage 02 / 04</span>
+                        </div>
+                        <h3 class="vision-heading">Nursery</h3>
+                        <p class="vision-body">Playful introduction to alphabets, numbers, rhymes, and collaborative group discovery.</p>
+                    </aside>
+                    <div class="spatial-pin" style="left: 50%; top: 53%;">
+                        <span class="pin-pulse dot-blue"></span>
+                        <span class="pin-label">Letters &amp; Numbers</span>
+                    </div>
+                </section>
+
+                <!-- STOP 5 (11.30s) | LKG -->
+                <section class="story-beat" data-stop="5">
+                    <aside class="vision-panel pos-bottom-left panel-program accent-yellow">
+                        <div class="program-meta">
+                            <span class="vision-badge badge-yellow">3.5 – 4.5 Years</span>
+                            <span class="program-index">Stage 03 / 04</span>
+                        </div>
+                        <h3 class="vision-heading">LKG</h3>
+                        <p class="vision-body">Pre-reading, early math concepts, environmental curiosity, and expressive creative arts.</p>
+                    </aside>
+                    <div class="spatial-pin" style="left: 43%; top: 47%;">
+                        <span class="pin-pulse dot-yellow"></span>
+                        <span class="pin-label">Expressive Arts &amp; Nature</span>
+                    </div>
+                </section>
+
+                <!-- STOP 6 (12.20s) | UKG -->
+                <section class="story-beat" data-stop="6">
+                    <aside class="vision-panel pos-bottom-right panel-program accent-green">
+                        <div class="program-meta">
+                            <span class="vision-badge badge-green">4.5 – 5.5 Years</span>
+                            <span class="program-index">Stage 04 / 04</span>
+                        </div>
+                        <h3 class="vision-heading">UKG</h3>
+                        <p class="vision-body">Confident school readiness, vocabulary building, foundational math, and problem-solving.</p>
+                    </aside>
+                    <div class="spatial-pin" style="left: 78%; top: 34%;">
+                        <span class="pin-pulse dot-green"></span>
+                        <span class="pin-label">School Readiness &amp; Math</span>
+                    </div>
+                </section>
+
+                <!-- STOP 7 (14.80s) | DAILY LIFE -->
+                <section class="story-beat" data-stop="7">
+                    <aside class="vision-panel pos-top-left panel-timeline">
+                        <span class="vision-eyebrow"><i class="dot-purple"></i> 04 · Daily Rhythm</span>
+                        <h2 class="vision-heading">A Day in the Life</h2>
+                        <div class="vision-timeline">
+                            <div class="vt-row">
+                                <span class="vt-time">09:00 AM</span>
+                                <span class="vt-name">Circle Time &amp; Greetings</span>
+                            </div>
+                            <div class="vt-row">
+                                <span class="vt-time">10:00 AM</span>
+                                <span class="vt-name">Core Learning (Montessori)</span>
+                            </div>
+                            <div class="vt-row">
+                                <span class="vt-time">11:30 AM</span>
+                                <span class="vt-name">Healthy Snacks &amp; Storytime</span>
+                            </div>
+                        </div>
+                        <a href="#admissions" class="btn btn-primary btn-compact mt-3">Book a Campus Tour</a>
+                    </aside>
+
+                    <div class="spatial-pin" style="left: 25%; top: 82%;">
+                        <span class="pin-pulse dot-coral"></span>
+                        <span class="pin-label">09:00 · Rainbow Circle Rug</span>
+                    </div>
+                    <div class="spatial-pin" style="left: 79%; top: 36%;">
+                        <span class="pin-pulse dot-blue"></span>
+                        <span class="pin-label">10:00 · Montessori Materials</span>
+                    </div>
+                    <div class="spatial-pin" style="left: 52%; top: 48%;">
+                        <span class="pin-pulse dot-yellow"></span>
+                        <span class="pin-label">11:30 · Fruit &amp; Magical Stories</span>
+                    </div>
+                </section>
+
+                <!-- Floating "Ask to Scroll" Prompt Pill (fades in smoothly whenever a stop arrives) -->
+                <button type="button" id="scrollPromptPill" class="scroll-prompt-pill is-visible js-next-stop" aria-label="Scroll to continue">
+                    <span class="mouse-wheel-icon"><i></i></span>
+                    <span id="scrollPromptText">Scroll to continue · <strong>Why Choose Us</strong></span>
+                    <span class="material-symbols-rounded prompt-arrow">keyboard_arrow_down</span>
+                </button>
+
+                <!-- Bottom Chapter Rail (all 8 stops clickable) -->
+                <nav class="story-progress" aria-label="Story stops">
+                    <button type="button" class="story-dot is-active" data-stop-btn="0"><span>Welcome</span></button>
+                    <button type="button" class="story-dot" data-stop-btn="1"><span>Why Us</span></button>
+                    <button type="button" class="story-dot" data-stop-btn="2"><span>About</span></button>
+                    <button type="button" class="story-dot" data-stop-btn="3"><span>Playgroup</span></button>
+                    <button type="button" class="story-dot" data-stop-btn="4"><span>Nursery</span></button>
+                    <button type="button" class="story-dot" data-stop-btn="5"><span>LKG</span></button>
+                    <button type="button" class="story-dot" data-stop-btn="6"><span>UKG</span></button>
+                    <button type="button" class="story-dot" data-stop-btn="7"><span>Daily Life</span></button>
+                    <div class="story-progress-bar"><span id="storyProgressFill"></span></div>
+                </nav>
             </div>
-            <!-- Wave divider bottom -->
+        </div>
 
-        </section>
+        <!-- Our Activities Section (Unscrollable Fixed Balloon/Rainbow Backdrop + Colorful Cards) -->
+        <section id="featured-activities" class="premium-section fixed-portal-section section-activities-theme">
+            <div class="fixed-portal-bg fixed-bg-activities" aria-hidden="true"></div>
+            <div class="container portal-content">
+                <div id="recent-activity-section" class="recent-activity-container reveal-up">
+                    <div class="section-header text-center">
+                        <span class="editorial-eyebrow eyebrow-vibrant-sky"><i class="dot-coral"></i> Young Achievers &amp; Classroom Highlights</span>
+                        <h2 class="editorial-title title-glass-pill">Our <span class="rainbow-text">Activities</span></h2>
+                        <p class="editorial-subtitle subtitle-glass">Celebrating curiosity, creativity, and joyful participation across every classroom stage.</p>
+                    </div>
 
-        <!-- 3. Academics & Programs -->
-        <section id="academics" class="academics-section bg-light">
-            <div class="container">
-                <h2 class="section-title pencil-bg-title">Our Programs</h2>
-                <p class="section-subtitle">Tailored learning experiences for every stage of early childhood.</p>
-                <div class="grid-4">
-                    <div class="card program-card color-pink">
-                        <div class="age-badge">2 - 2.5 Years</div>
-                        <h3>Playgroup</h3>
-                        <p>Sensory play, social interaction, and motor skills development in a cozy setup.</p>
-                    </div>
-                    <div class="card program-card color-blue">
-                        <div class="age-badge">2.5 - 3.5 Years</div>
-                        <h3>Nursery</h3>
-                        <p>Introduction to alphabets, numbers, rhymes, and collaborative group activities.</p>
-                    </div>
-                    <div class="card program-card color-yellow">
-                        <div class="age-badge">3.5 - 4.5 Years</div>
-                        <h3>LKG</h3>
-                        <p>Pre-reading, pre-math concepts, environmental awareness, and creative arts.</p>
-                    </div>
-                    <div class="card program-card color-green">
-                        <div class="age-badge">4.5 - 5.5 Years</div>
-                        <h3>UKG</h3>
-                        <p>School readiness, vocabulary building, fundamental math, and complex problem-solving.</p>
-                    </div>
-                </div>
+                    <div id="activityFilterBar" class="activity-filter-bar" style="display: none;"></div>
 
-                <div class="schedule-preview mt-5">
-                    <h3 class="text-center">A Day in the Life</h3>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="time">09:00 AM</div>
-                            <div class="activity">Circle Time & Greetings <span
-                                    class="material-symbols-rounded">waving_hand</span></div>
+                    <div id="featuredActivitiesContainer" class="activities-bento-deck">
+                        <!-- Populated dynamically via fetchRecentActivity() -->
+                        <div class="activity-loading-card">
+                            <span class="material-symbols-rounded spin-soft">progress_activity</span>
+                            <span>Loading featured classroom activities...</span>
                         </div>
-                        <div class="timeline-item">
-                            <div class="time">10:00 AM</div>
-                            <div class="activity">Core Learning (Montessori) <span
-                                    class="material-symbols-rounded">menu_book</span></div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time">11:30 AM</div>
-                            <div class="activity">Snacks & Storytime <span
-                                    class="material-symbols-rounded">restaurant</span></div>
-                        </div>
-
-                    </div>
-                </div>
-                <div id="recent-activity-section" class="recent-activity-container mt-5" style="display: none;">
-                    <h3 class="text-center section-title pencil-bg-title"><span class="rainbow-text">Featured</span> Activities</h3>
-                    
-                    <div id="featuredActivitiesContainer" style="display: flex; flex-direction: column; gap: 30px; margin-bottom: 30px;">
-                        <!-- Featured activities injected dynamically -->
                     </div>
 
-                    <div class="text-center">
-                        <a href="activities.html" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px;">
-                            <span class="material-symbols-rounded">history</span> View Previous Activity Winners
+                    <div class="section-cta-row text-center">
+                        <a href="activities.html" class="btn-editorial btn-editorial-primary">
+                            <span class="material-symbols-rounded">emoji_events</span>
+                            <span>View All Activity Winners</span>
+                            <span class="material-symbols-rounded arrow-shift">arrow_forward</span>
                         </a>
                     </div>
                 </div>
             </div>
-
         </section>
 
-        <!-- Celebrations Section -->
-        <section id="celebrations" class="celebrations-section">
-            <div class="container">
-                <h2 class="section-title text-center pencil-bg-title"><span class="rainbow-text">Recent</span> Celebrations</h2>
-            </div>
-                
-            <div class="celebration-showcase">
+        <!-- Our Celebrations Section (Bright Sunlit Sky-Mint Unscrollable Backdrop + Frosted Showcase) -->
+        <section id="celebrations" class="premium-section fixed-portal-section section-celebrations-theme">
+            <div class="fixed-portal-bg fixed-bg-celebrations" aria-hidden="true"></div>
+            <div class="container portal-content">
+                <div class="section-header text-center reveal-up">
+                    <span class="editorial-eyebrow eyebrow-vibrant-mint"><i class="dot-green"></i> Culture, Festivals &amp; Togetherness</span>
+                    <h2 class="editorial-title title-glass-pill">Our <span class="rainbow-text">Celebrations</span></h2>
+                    <p class="editorial-subtitle subtitle-glass">Every festival and special day becomes an unforgettable memory filled with colours, music, and laughter.</p>
+                </div>
+
+                <div class="celebration-editorial-frame celebration-glass-frame reveal-up">
                     <div class="celebration-carousel-container">
-                        <button class="gallery-arrow prev-arrow" id="celebPrevBtn" onclick="scrollCelebGallery(-1)">
+                        <button class="editorial-carousel-btn prev-arrow" id="celebPrevBtn" onclick="scrollCelebGallery(-1)" aria-label="Previous photo">
                             <span class="material-symbols-rounded">chevron_left</span>
                         </button>
                         <div class="celebration-carousel" id="celebCarousel">
-                            <!-- Injected via JS -->
+                            <!-- Injected via fetchLatestCelebration() -->
                         </div>
-                        <button class="gallery-arrow next-arrow" id="celebNextBtn" onclick="scrollCelebGallery(1)">
+                        <button class="editorial-carousel-btn next-arrow" id="celebNextBtn" onclick="scrollCelebGallery(1)" aria-label="Next photo">
                             <span class="material-symbols-rounded">chevron_right</span>
                         </button>
                     </div>
-                    
-                    <div class="celebration-content">
-                        <h3 id="celebTitle"><span class="material-symbols-rounded icon-mini text-pink">favorite</span> Loading...</h3>
-                        <div class="celeb-desc-container" style="position: relative; flex: 1; display: flex; flex-direction: column; overflow: hidden; margin-bottom: 20px;">
-                            <div class="scroll-arrow scroll-arrow-up" id="celebScrollUp" style="display: none; position: absolute; top: 5px; left: 50%; transform: translateX(-50%); z-index: 10; background: rgba(255,255,255,0.9); border-radius: 50%; width: 32px; height: 32px; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); color: var(--primary); pointer-events: none; animation: bounceUp 1.2s infinite;"><span class="material-symbols-rounded" style="font-size: 20px;">keyboard_arrow_up</span></div>
-                            <p id="celebDesc" style="margin-bottom: 0;">Loading celebration details...</p>
-                            <div class="scroll-arrow scroll-arrow-down" id="celebScrollDown" style="display: none; position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); z-index: 10; background: rgba(255,255,255,0.9); border-radius: 50%; width: 32px; height: 32px; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); color: var(--primary); pointer-events: none; animation: bounceDown 1.2s infinite;"><span class="material-symbols-rounded" style="font-size: 20px;">keyboard_arrow_down</span></div>
+
+                    <div class="celebration-editorial-story">
+                        <div>
+                            <span class="celeb-pill-tag"><span class="material-symbols-rounded">auto_awesome</span> Latest Campus Event</span>
+                            <h3 id="celebTitle">Joyful Campus Celebrations</h3>
                         </div>
-                        
-                        <a href="celebrations.html" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px; width: 100%; justify-content: center; flex-shrink: 0;">
-                            <span class="material-symbols-rounded">celebration</span> View Previous Celebrations
+
+                        <div class="celeb-desc-container">
+                            <div class="scroll-arrow scroll-arrow-up" id="celebScrollUp" style="display: none;">
+                                <span class="material-symbols-rounded">keyboard_arrow_up</span>
+                            </div>
+                            <p id="celebDesc">Loading our latest preschool celebration moments...</p>
+                            <div class="scroll-arrow scroll-arrow-down" id="celebScrollDown" style="display: none;">
+                                <span class="material-symbols-rounded">keyboard_arrow_down</span>
+                            </div>
+                        </div>
+
+                        <a href="celebrations.html" class="btn-editorial btn-editorial-primary btn-full">
+                            <span class="material-symbols-rounded">celebration</span>
+                            <span>Explore Past Celebrations</span>
+                            <span class="material-symbols-rounded arrow-shift">arrow_forward</span>
                         </a>
                     </div>
                 </div>
-        </section>
-
-        <!-- Instagram Feed Section -->
-        <section id="instagram-feed" class="instagram-section">
-            <div class="container text-center">
-                <h2 class="section-title pencil-bg-title">Follow Our Activities</h2>
-                <!-- Elfsight Instagram Feed | Untitled Instagram Feed -->
-                <script src="https://elfsightcdn.com/platform.js" async></script>
-                <div class="elfsight-app-374672b1-2b5f-4f7d-991a-d2a28c08a103" data-elfsight-app-lazy></div>
             </div>
         </section>
 
-        <!-- Gallery Section -->
-        <section id="gallery" class="gallery-section">
-            <div class="container text-center">
-                <h2 class="section-title gallery-title">Moments of Joy</h2>
-                <div class="gallery-carousel-wrapper">
-                    <button class="gallery-arrow prev-arrow" id="galleryPrevBtn" onclick="scrollGallery(-1)">
-                        <span class="material-symbols-rounded">chevron_left</span>
-                    </button>
-                    <div class="gallery-carousel" id="galleryCarousel">
-                        <img src="assets/images/1.webp" alt="Gallery Image 1" loading="lazy">
-                        <img src="assets/images/2.webp" alt="Gallery Image 2" loading="lazy">
-                        <img src="assets/images/3.webp" alt="Gallery Image 3" loading="lazy">
-                        <img src="assets/images/4.webp" alt="Gallery Image 4" loading="lazy">
-                        <img src="assets/images/5.webp" alt="Gallery Image 5" loading="lazy">
-                        <img src="assets/images/7.webp" alt="Gallery Image 7" loading="lazy">
-                        <img src="assets/images/8.webp" alt="Gallery Image 8" loading="lazy">
-                        <img src="assets/images/10.webp" alt="Gallery Image 10" loading="lazy">
-                        <img src="assets/images/11.webp" alt="Gallery Image 11" loading="lazy">
-                        <img src="assets/images/12.webp" alt="Gallery Image 12" loading="lazy">
-                        <img src="assets/images/16.webp" alt="Gallery Image 16" loading="lazy">
-                        <img src="assets/images/19.webp" alt="Gallery Image 19" loading="lazy">
-                        <img src="assets/images/21.webp" alt="Gallery Image 21" loading="lazy">
-                        <img src="assets/images/22.webp" alt="Gallery Image 22" loading="lazy">
+        <!-- Moments of Joy — Interactive Polaroid Scrapbook Carousel -->
+        <section id="gallery" class="premium-section joy-scrapbook-section">
+            <div class="joy-floating-blobs" aria-hidden="true">
+                <span class="joy-blob blob-sun"></span>
+                <span class="joy-blob blob-pink"></span>
+                <span class="joy-blob blob-sky"></span>
+            </div>
+
+            <div class="container">
+                <div class="section-header section-header-split reveal-up">
+                    <div>
+                        <span class="editorial-eyebrow eyebrow-sunny"><i class="dot-coral"></i> Interactive Scrapbook · Click Any Photo</span>
+                        <h2 class="editorial-title">Moments of <span class="rainbow-text">Joy</span></h2>
+                        <p class="editorial-subtitle">Drag, glide, or tap through everyday giggles, friendships, and colourful discoveries!</p>
                     </div>
-                    <button class="gallery-arrow next-arrow" id="galleryNextBtn" onclick="scrollGallery(1)">
-                        <span class="material-symbols-rounded">chevron_right</span>
-                    </button>
+                    <div class="joy-controls-bar">
+                        <button type="button" class="joy-autoplay-pill is-playing" id="joyAutoplayToggle" aria-label="Toggle auto-glide">
+                            <span class="material-symbols-rounded" id="joyAutoplayIcon">pause</span>
+                            <span id="joyAutoplayLabel">Auto-Glide</span>
+                        </button>
+                        <button type="button" class="joy-arrow-btn btn-coral" id="galleryPrevBtn" onclick="scrollGallery(-1)" aria-label="Previous moments">
+                            <span class="material-symbols-rounded">west</span>
+                        </button>
+                        <button type="button" class="joy-arrow-btn btn-teal" id="galleryNextBtn" onclick="scrollGallery(1)" aria-label="Next moments">
+                            <span class="material-symbols-rounded">east</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="joy-polaroid-stage reveal-up">
+                <div class="joy-polaroid-track" id="galleryCarousel">
+                    <figure class="joy-polaroid tilt-left theme-coral" data-caption="Little Creators at Work">
+                        <span class="polaroid-tape"></span>
+                        <div class="polaroid-photo"><img src="assets/images/1.webp" alt="Little Creators at Work" loading="lazy"><span class="polaroid-zoom"><span class="material-symbols-rounded">zoom_in</span></span></div>
+                        <figcaption><span class="material-symbols-rounded">palette</span> Little Creators</figcaption>
+                    </figure>
+                    <figure class="joy-polaroid tilt-right theme-sky" data-caption="Bright Morning Smiles">
+                        <span class="polaroid-tape"></span>
+                        <div class="polaroid-photo"><img src="assets/images/2.webp" alt="Bright Morning Smiles" loading="lazy"><span class="polaroid-zoom"><span class="material-symbols-rounded">zoom_in</span></span></div>
+                        <figcaption><span class="material-symbols-rounded">mood</span> Morning Smiles</figcaption>
+                    </figure>
+                    <figure class="joy-polaroid tilt-left theme-sun" data-caption="Playtime Adventures">
+                        <span class="polaroid-tape"></span>
+                        <div class="polaroid-photo"><img src="assets/images/3.webp" alt="Playtime Adventures" loading="lazy"><span class="polaroid-zoom"><span class="material-symbols-rounded">zoom_in</span></span></div>
+                        <figcaption><span class="material-symbols-rounded">toys</span> Play Adventures</figcaption>
+                    </figure>
+                    <figure class="joy-polaroid tilt-right theme-mint" data-caption="Curious Little Explorers">
+                        <span class="polaroid-tape"></span>
+                        <div class="polaroid-photo"><img src="assets/images/4.webp" alt="Curious Little Explorers" loading="lazy"><span class="polaroid-zoom"><span class="material-symbols-rounded">zoom_in</span></span></div>
+                        <figcaption><span class="material-symbols-rounded">explore</span> Curious Minds</figcaption>
+                    </figure>
+                    <figure class="joy-polaroid tilt-left theme-purple" data-caption="Happy Classroom Friends">
+                        <span class="polaroid-tape"></span>
+                        <div class="polaroid-photo"><img src="assets/images/5.webp" alt="Happy Classroom Friends" loading="lazy"><span class="polaroid-zoom"><span class="material-symbols-rounded">zoom_in</span></span></div>
+                        <figcaption><span class="material-symbols-rounded">favorite</span> Best Friends</figcaption>
+                    </figure>
+                    <figure class="joy-polaroid tilt-right theme-coral" data-caption="Hands-On Discovery">
+                        <span class="polaroid-tape"></span>
+                        <div class="polaroid-photo"><img src="assets/images/7.webp" alt="Hands-On Discovery" loading="lazy"><span class="polaroid-zoom"><span class="material-symbols-rounded">zoom_in</span></span></div>
+                        <figcaption><span class="material-symbols-rounded">extension</span> Discovery Time</figcaption>
+                    </figure>
+                    <figure class="joy-polaroid tilt-left theme-sky" data-caption="Joyful Group Activities">
+                        <span class="polaroid-tape"></span>
+                        <div class="polaroid-photo"><img src="assets/images/8.webp" alt="Joyful Group Activities" loading="lazy"><span class="polaroid-zoom"><span class="material-symbols-rounded">zoom_in</span></span></div>
+                        <figcaption><span class="material-symbols-rounded">diversity_3</span> Team Spirit</figcaption>
+                    </figure>
+                    <figure class="joy-polaroid tilt-right theme-sun" data-caption="Interactive Studio Fun">
+                        <span class="polaroid-tape"></span>
+                        <div class="polaroid-photo"><img src="assets/images/10.webp" alt="Interactive Studio Fun" loading="lazy"><span class="polaroid-zoom"><span class="material-symbols-rounded">zoom_in</span></span></div>
+                        <figcaption><span class="material-symbols-rounded">auto_awesome</span> Wonder &amp; Fun</figcaption>
+                    </figure>
+                    <figure class="joy-polaroid tilt-left theme-mint" data-caption="Storytelling &amp; Rhymes">
+                        <span class="polaroid-tape"></span>
+                        <div class="polaroid-photo"><img src="assets/images/11.webp" alt="Storytelling & Rhymes" loading="lazy"><span class="polaroid-zoom"><span class="material-symbols-rounded">zoom_in</span></span></div>
+                        <figcaption><span class="material-symbols-rounded">menu_book</span> Story Magic</figcaption>
+                    </figure>
+                    <figure class="joy-polaroid tilt-right theme-purple" data-caption="Shining Young Stars">
+                        <span class="polaroid-tape"></span>
+                        <div class="polaroid-photo"><img src="assets/images/12.webp" alt="Shining Young Stars" loading="lazy"><span class="polaroid-zoom"><span class="material-symbols-rounded">zoom_in</span></span></div>
+                        <figcaption><span class="material-symbols-rounded">star</span> Shining Stars</figcaption>
+                    </figure>
+                    <figure class="joy-polaroid tilt-left theme-coral" data-caption="Festive Dress-Up Day">
+                        <span class="polaroid-tape"></span>
+                        <div class="polaroid-photo"><img src="assets/images/16.webp" alt="Festive Dress-Up Day" loading="lazy"><span class="polaroid-zoom"><span class="material-symbols-rounded">zoom_in</span></span></div>
+                        <figcaption><span class="material-symbols-rounded">celebration</span> Festive Colours</figcaption>
+                    </figure>
+                    <figure class="joy-polaroid tilt-right theme-sky" data-caption="Music, Dance &amp; Giggles">
+                        <span class="polaroid-tape"></span>
+                        <div class="polaroid-photo"><img src="assets/images/19.webp" alt="Music, Dance & Giggles" loading="lazy"><span class="polaroid-zoom"><span class="material-symbols-rounded">zoom_in</span></span></div>
+                        <figcaption><span class="material-symbols-rounded">music_note</span> Dance &amp; Joy</figcaption>
+                    </figure>
+                    <figure class="joy-polaroid tilt-left theme-sun" data-caption="Celebration Smiles">
+                        <span class="polaroid-tape"></span>
+                        <div class="polaroid-photo"><img src="assets/images/21.webp" alt="Celebration Smiles" loading="lazy"><span class="polaroid-zoom"><span class="material-symbols-rounded">zoom_in</span></span></div>
+                        <figcaption><span class="material-symbols-rounded">emoji_emotions</span> Pure Happiness</figcaption>
+                    </figure>
+                    <figure class="joy-polaroid tilt-right theme-mint" data-caption="Unforgettable Memories">
+                        <span class="polaroid-tape"></span>
+                        <div class="polaroid-photo"><img src="assets/images/22.webp" alt="Unforgettable Memories" loading="lazy"><span class="polaroid-zoom"><span class="material-symbols-rounded">zoom_in</span></span></div>
+                        <figcaption><span class="material-symbols-rounded">photo_camera</span> Sweet Memories</figcaption>
+                    </figure>
+                </div>
+
+                <div class="container">
+                    <div class="joy-progress-rail">
+                        <div class="joy-progress-track"><span id="joyProgressFill"></span></div>
+                        <span class="joy-count-pill" id="joyCountLabel">14 Joyful Moments · Drag or Click to Zoom</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fullscreen Polaroid Lightbox Modal -->
+        <div id="joyLightbox" class="joy-lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+            <button type="button" class="joy-lb-close" id="joyLbClose" aria-label="Close photo"><span class="material-symbols-rounded">close</span></button>
+            <button type="button" class="joy-lb-nav joy-lb-prev" id="joyLbPrev" aria-label="Previous photo"><span class="material-symbols-rounded">chevron_left</span></button>
+            <div class="joy-lb-frame">
+                <img id="joyLbImg" src="" alt="">
+                <div class="joy-lb-caption">
+                    <span id="joyLbCaption">Moment of Joy</span>
+                    <strong id="joyLbCounter">1 / 14</strong>
+                </div>
+            </div>
+            <button type="button" class="joy-lb-nav joy-lb-next" id="joyLbNext" aria-label="Next photo"><span class="material-symbols-rounded">chevron_right</span></button>
+        </div>
+
+        <!-- Instagram Feed Section -->
+        <section id="instagram-feed" class="premium-section surface-ivory">
+            <div class="container">
+                <div class="section-header text-center reveal-up">
+                    <span class="editorial-eyebrow"><i class="dot-pink"></i> Live From Our Classrooms</span>
+                    <h2 class="editorial-title">Follow Our <span class="rainbow-text">Daily Stories</span></h2>
+                    <p class="editorial-subtitle">Stay connected with daily crafts, rhymes, and joyful updates on Instagram.</p>
+                </div>
+                <div class="instagram-editorial-shell reveal-up">
+                    <script src="https://elfsightcdn.com/platform.js" async></script>
+                    <div class="elfsight-app-374672b1-2b5f-4f7d-991a-d2a28c08a103" data-elfsight-app-lazy></div>
                 </div>
             </div>
         </section>
@@ -312,41 +549,22 @@
                     const updateArrows = () => {
                         const scrollLeft = carousel.scrollLeft;
                         const maxScroll = carousel.scrollWidth - carousel.clientWidth;
-
-                        // Left arrow logic
-                        if (scrollLeft <= 5) {
-                            prevBtn.style.opacity = '0';
-                            prevBtn.style.pointerEvents = 'none';
-                        } else {
-                            prevBtn.style.opacity = '1';
-                            prevBtn.style.pointerEvents = 'auto';
-                        }
-
-                        // Right arrow logic
-                        if (scrollLeft >= maxScroll - 5) {
-                            nextBtn.style.opacity = '0';
-                            nextBtn.style.pointerEvents = 'none';
-                        } else {
-                            nextBtn.style.opacity = '1';
-                            nextBtn.style.pointerEvents = 'auto';
-                        }
+                        prevBtn.disabled = scrollLeft <= 5;
+                        nextBtn.disabled = scrollLeft >= maxScroll - 5;
                     };
-
-                    carousel.addEventListener('scroll', updateArrows);
+                    carousel.addEventListener('scroll', updateArrows, { passive: true });
                     window.addEventListener('resize', updateArrows);
-
-                    // Initialize
-                    setTimeout(updateArrows, 100); // Give layout time to paint
+                    setTimeout(updateArrows, 150);
                 }
             });
 
             function scrollGallery(direction) {
                 const carousel = document.getElementById('galleryCarousel');
-                const scrollAmount = carousel.offsetWidth * 0.7;
+                if (!carousel) return;
+                const scrollAmount = carousel.offsetWidth * 0.72;
                 carousel.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
             }
 
-            // Celebrations Carousel logic
             document.addEventListener('DOMContentLoaded', () => {
                 const celebCarousel = document.getElementById('celebCarousel');
                 const celebPrevBtn = document.getElementById('celebPrevBtn');
@@ -356,221 +574,272 @@
                     const updateCelebArrows = () => {
                         const scrollLeft = celebCarousel.scrollLeft;
                         const maxScroll = celebCarousel.scrollWidth - celebCarousel.clientWidth;
-
-                        if (scrollLeft <= 5) {
-                            celebPrevBtn.style.opacity = '0';
-                            celebPrevBtn.style.pointerEvents = 'none';
-                        } else {
-                            celebPrevBtn.style.opacity = '1';
-                            celebPrevBtn.style.pointerEvents = 'auto';
-                        }
-
-                        if (scrollLeft >= maxScroll - 5) {
-                            celebNextBtn.style.opacity = '0';
-                            celebNextBtn.style.pointerEvents = 'none';
-                        } else {
-                            celebNextBtn.style.opacity = '1';
-                            celebNextBtn.style.pointerEvents = 'auto';
-                        }
+                        celebPrevBtn.style.opacity = scrollLeft <= 5 ? '0' : '1';
+                        celebPrevBtn.style.pointerEvents = scrollLeft <= 5 ? 'none' : 'auto';
+                        celebNextBtn.style.opacity = scrollLeft >= maxScroll - 5 ? '0' : '1';
+                        celebNextBtn.style.pointerEvents = scrollLeft >= maxScroll - 5 ? 'none' : 'auto';
                     };
-
-                    celebCarousel.addEventListener('scroll', updateCelebArrows);
+                    celebCarousel.addEventListener('scroll', updateCelebArrows, { passive: true });
                     window.addEventListener('resize', updateCelebArrows);
-                    setTimeout(updateCelebArrows, 100);
+                    setTimeout(updateCelebArrows, 150);
                 }
             });
 
             function scrollCelebGallery(direction) {
                 const carousel = document.getElementById('celebCarousel');
+                if (!carousel) return;
                 const scrollAmount = carousel.offsetWidth * 0.9;
                 carousel.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
             }
         </script>
 
-        <!-- 4. Admissions Section -->
-        <section id="admissions" class="admissions-section">
+        <!-- Admissions Section -->
+        <section id="admissions" class="premium-section surface-white">
             <div class="container">
-                <div class="two-col">
-                    <div class="admissions-info">
-                        <h2 class="section-title text-left">Join Our Family</h2>
-                        <ul class="process-list">
-                            <li>
-                                <div class="step-num">1</div>
-                                <div class="step-desc">
-                                    <h4>Schedule a Tour</h4>
-                                    <p>Visit our campus and see the magic happen.</p>
+                <div class="editorial-two-col align-start">
+                    <div class="admissions-editorial-info reveal-up">
+                        <span class="editorial-eyebrow"><i class="dot-green"></i> Admissions Open</span>
+                        <h2 class="editorial-title">Join Our <span class="rainbow-text">Family</span></h2>
+                        <p class="editorial-subtitle text-left">Begin your child's early learning journey in three simple, welcoming steps.</p>
+
+                        <div class="editorial-steps">
+                            <div class="editorial-step-card">
+                                <div class="ed-step-badge bg-tint-blue">01</div>
+                                <div>
+                                    <h4>Schedule a Campus Tour</h4>
+                                    <p>Walk through our sunlit Montessori classrooms and safe play zones in person.</p>
                                 </div>
-                            </li>
-                            <li>
-                                <div class="step-num">2</div>
-                                <div class="step-desc">
-                                    <h4>Meet the Team</h4>
-                                    <p>Discuss your child's needs with our counselors.</p>
+                            </div>
+                            <div class="editorial-step-card">
+                                <div class="ed-step-badge bg-tint-pink">02</div>
+                                <div>
+                                    <h4>Meet Our Educators</h4>
+                                    <p>Discuss your child's temperament, milestones, and ideal stage with our principal.</p>
                                 </div>
-                            </li>
-                            <li>
-                                <div class="step-num">3</div>
-                                <div class="step-desc">
-                                    <h4>Submit Forms</h4>
-                                    <p>Complete the application and deposit fees.</p>
+                            </div>
+                            <div class="editorial-step-card">
+                                <div class="ed-step-badge bg-tint-green">03</div>
+                                <div>
+                                    <h4>Simple Enrollment</h4>
+                                    <p>Complete the registration form and welcome your little one to their second home.</p>
                                 </div>
-                            </li>
-                        </ul>
-                        <div class="resources">
-                            <a href="assets/Rainbow%20Preschool%20Brochure_compressed.pdf" class="btn btn-outline text-dark" target="_blank" rel="noopener noreferrer"><span
-                                    class="material-symbols-rounded">download</span> Download Brochure</a>
+                            </div>
+                        </div>
+
+                        <div class="admissions-brochure-box">
+                            <div>
+                                <strong>Curriculum &amp; Campus Guide</strong>
+                                <span>Download our complete parent brochure (PDF)</span>
+                            </div>
+                            <a href="assets/Rainbow%20Preschool%20Brochure_compressed.pdf" class="btn-editorial btn-editorial-outline" target="_blank" rel="noopener noreferrer">
+                                <span class="material-symbols-rounded">download</span>
+                                <span>Brochure</span>
+                            </a>
                         </div>
                     </div>
-                    <div id="enquiry" class="admissions-form-card">
-                        <h3>Online Inquiry</h3>
-                        <form id="inquiry-form" class="custom-form">
-                            <div class="form-group">
-                                <label for="parentName">Parent's Name</label>
-                                <input type="text" id="parentName" placeholder="John Doe" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="childAge">Child's Age (Years)</label>
-                                <input type="number" id="childAge" placeholder="3" step="0.5" required>
-                            </div>
 
-                            <div class="form-group">
-                                <label for="phone">Phone Number</label>
-                                <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required>
+                    <div id="enquiry" class="inquiry-studio-card reveal-up">
+                        <div class="inquiry-card-rainbow"></div>
+                        <span class="editorial-eyebrow"><i class="dot-coral"></i> Book a Visit</span>
+                        <h3>Online Admission Inquiry</h3>
+                        <p class="inquiry-sub">Share your details below and our admissions team will reach out within 24 hours.</p>
+
+                        <form id="inquiry-form" class="editorial-form">
+                            <div class="ed-field">
+                                <label for="parentName">Parent's Full Name</label>
+                                <div class="ed-input-wrap">
+                                    <span class="material-symbols-rounded">person</span>
+                                    <input type="text" id="parentName" placeholder="e.g. Priya Sharma" required>
+                                </div>
                             </div>
-                            <button type="submit" class="btn btn-primary block-btn">Send Inquiry</button>
+                            <div class="ed-field">
+                                <label for="childAge">Child's Age (Years)</label>
+                                <div class="ed-input-wrap">
+                                    <span class="material-symbols-rounded">child_care</span>
+                                    <input type="number" id="childAge" placeholder="e.g. 3" step="0.5" min="1.5" max="7" required>
+                                </div>
+                            </div>
+                            <div class="ed-field">
+                                <label for="phone">Phone / WhatsApp Number</label>
+                                <div class="ed-input-wrap">
+                                    <span class="material-symbols-rounded">call</span>
+                                    <input type="tel" id="phone" placeholder="+91 99221 22862" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-editorial btn-editorial-primary btn-full">
+                                <span>Request a Callback &amp; Tour</span>
+                                <span class="material-symbols-rounded arrow-shift">arrow_forward</span>
+                            </button>
                         </form>
                     </div>
                 </div>
             </div>
-
         </section>
 
-        <!-- 5. Parent Corner & Infrastructure -->
-        <section id="parents" class="parents-infra-section bg-soft-blue pb-5">
+        <!-- Campus Facilities & Infrastructure -->
+        <section id="infrastructure" class="premium-section surface-sky">
             <div class="container">
-                <div class="two-col">
-                    <div class="parents-corner">
-                        <h2 class="section-title text-left">Parent Corner</h2>
-                        <div class="events-board">
-                            <div class="event-item">
-                                <div class="date badge-purple">15 Nov</div>
-                                <div><strong>Annual Sports Day</strong><br>Main Ground</div>
-                            </div>
-                            <div class="event-item">
-                                <div class="date badge-pink">28 Nov</div>
-                                <div><strong>Parent-Teacher Meeting (PTM)</strong><br>Classrooms</div>
-                            </div>
+                <div class="section-header text-center reveal-up">
+                    <span class="editorial-eyebrow"><i class="dot-yellow"></i> Campus &amp; Infrastructure</span>
+                    <h2 class="editorial-title">Thoughtfully Designed <span class="rainbow-text">Spaces</span></h2>
+                    <p class="editorial-subtitle">Safe, sunlit, purpose-built learning studios crafted for early discovery, movement, and complete peace of mind.</p>
+                </div>
+
+                <div class="facilities-bento reveal-up">
+                    <article class="facility-visual-card">
+                        <div class="facility-photo-wrap">
+                            <img src="assets/images/3.webp" alt="Safe Indoor & Outdoor Play Zone" loading="lazy">
+                            <span class="facility-tag"><span class="material-symbols-rounded">park</span> Play Studio</span>
                         </div>
-                        <div class="accordion" id="faq-accordion">
-                            <h3>Frequently Asked Questions</h3>
-                            <details>
-                                <summary>Do you help with potty training?</summary>
-                                <p>Yes, we assist children in the Playgroup and Nursery programs with their potty
-                                    training journey collaboratively with parents.</p>
-                            </details>
-                            <details>
-                                <summary>What food is provided?</summary>
-                                <p>We offer healthy, child-safe, and hygienic snacks tailored to young children's
-                                    nutritional needs.</p>
-                            </details>
-                            <details>
-                                <summary>What are your timings?</summary>
-                                <p>Our school runs from 9:00 AM to 1:00 PM for standard programs, with an optional
-                                    daycare facility until 4:00 PM.</p>
-                            </details>
+                        <div class="facility-card-body">
+                            <h4>Safe Cushioned Play Zones</h4>
+                            <p>Child-proofed activity areas built for gross-motor play, balance, and joyful movement.</p>
+                        </div>
+                    </article>
+
+                    <article class="facility-visual-card">
+                        <div class="facility-photo-wrap">
+                            <img src="assets/images/10.webp" alt="Interactive Visual & Smart Learning" loading="lazy">
+                            <span class="facility-tag"><span class="material-symbols-rounded">smart_display</span> Smart Studio</span>
+                        </div>
+                        <div class="facility-card-body">
+                            <h4>Interactive Audio-Visual Learning</h4>
+                            <p>LED storytelling, phonics visuals, and tactile Montessori materials working hand in hand.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="facility-pillars-row reveal-up">
+                    <div class="facility-pillar">
+                        <span class="usp-mini-icon bg-tint-yellow"><span class="material-symbols-rounded">auto_stories</span></span>
+                        <div>
+                            <h4>CBSE-Aligned Early Foundation</h4>
+                            <p>Seamless readiness for top primary schools across Solapur.</p>
                         </div>
                     </div>
-
-                    <div id="infrastructure" class="infrastructure">
-                        <h2 class="section-title text-left">Facilities</h2>
-                        <div class="infra-grid">
-                            <div class="infra-card">
-                                <div class="placeholder-img" data-text="Play-Zone" style="height: 150px;">
-                                </div>
-                                <h4>Safe Play Zone</h4>
-                            </div>
-                            <div class="infra-card">
-                                <div class="placeholder-img" data-text="LED Screens" style="height: 150px;"></div>
-                                <h4>e-learning</h4>
-                            </div>
-                        </div>
-                        <div class="transport-info mt-3">
-                            <span class="material-symbols-rounded color-yellow icon-large">edit</span>
-                            <div>
-                                <h4>CBSE Pattern</h4>
-                                <p>Latest curriculum for the little ones.</p>
-                            </div>
+                    <div class="facility-pillar">
+                        <span class="usp-mini-icon bg-tint-green"><span class="material-symbols-rounded">videocam</span></span>
+                        <div>
+                            <h4>24×7 CCTV &amp; Verified Pickup</h4>
+                            <p>Complete campus monitoring and strict entry protocols.</p>
                         </div>
                     </div>
                 </div>
             </div>
-
         </section>
 
-        <!-- Dynamic Testimonial Slider -->
-        <section class="testimonial-section bg-dark text-white pt-2 pb-5">
-            <div class="container text-center">
-                <h2 class="section-title text-white">Happy Parents</h2>
-                <div class="testimonial-slider">
-                    <div class="testimonial-content">
-                        <span class="material-symbols-rounded quote-icon text-yellow">format_quote</span>
-                        <p class="quote">"Rainbow Preschool is the best decision we made for our daughter. She loves her
-                            teachers, and we love the secure environment."</p>
-                        <h4 class="parent-name">- Sarah (Nursery)</h4>
-                    </div>
+        <!-- Happy Parents Testimonials -->
+        <section class="editorial-testimonials">
+            <div class="container">
+                <div class="section-header text-center reveal-up">
+                    <span class="editorial-eyebrow eyebrow-dark"><i class="dot-yellow"></i> Trusted by Solapur Families</span>
+                    <h2 class="editorial-title text-white">Words From Happy Parents</h2>
+                </div>
+
+                <div class="testimonials-bento reveal-up">
+                    <article class="testimonial-glass-card">
+                        <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        <p class="t-quote">"Rainbow Preschool is the best decision we made for our daughter. She adores her teachers, and we love the warm, secure environment."</p>
+                        <div class="t-author">
+                            <span class="t-avatar bg-coral">S</span>
+                            <div>
+                                <strong>Sarah M.</strong>
+                                <span>Parent · Nursery Program</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="testimonial-glass-card">
+                        <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        <p class="t-quote">"The confidence and vocabulary my son has built in just six months is remarkable. Their play-way Montessori approach truly works wonders."</p>
+                        <div class="t-author">
+                            <span class="t-avatar bg-blue">R</span>
+                            <div>
+                                <strong>Rahul K.</strong>
+                                <span>Parent · LKG Program</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="testimonial-glass-card">
+                        <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        <p class="t-quote">"Caring teachers, spotless hygiene, and creative celebrations every month—my little one comes home smiling and singing every single day."</p>
+                        <div class="t-author">
+                            <span class="t-avatar bg-green">P</span>
+                            <div>
+                                <strong>Priya D.</strong>
+                                <span>Parent · Playgroup Program</span>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- 7. Footer -->
-    <footer id="contact" class="footer pt-5">
+    <!-- Footer -->
+    <footer id="contact" class="editorial-footer">
         <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h3 class="logo-text" style="display: flex; align-items: center; gap: 10px;">
-                        <img src="assets/images/Rainbow Preschool Logo.webp" alt="Rainbow Preschool Logo" style="height: 35px; width: auto; border-radius: 50%;">
-                        <span class="rainbow-text">Rainbow</span> Preschool
-                    </h3>
-                    <p>Where learning meets fun!</p>
-                    <div class="socials mt-3">
-                        <a href="#" class="social-icon" aria-label="Instagram">IG</a>
-                    </div>
+            <div class="editorial-footer-grid">
+                <div class="footer-brand-col">
+                    <a href="#home" class="footer-brand">
+                        <img src="assets/images/Rainbow Preschool Logo.webp" alt="Rainbow Preschool Logo">
+                        <span><span class="rainbow-text">Rainbow</span> Preschool</span>
+                    </a>
+                    <p class="footer-tagline">A colourful, safe, and nurturing early learning studio in Solapur where curiosity blossoms into lifelong confidence.</p>
                 </div>
-                <div class="footer-col">
-                    <h4>Contact Us</h4>
-                    <p><span class="material-symbols-rounded icon-mini text-pink">location_on</span> 58, Sahara Nagar,
-                        Solapur, Maharashtra</p>
-                    <p><span class="material-symbols-rounded icon-mini text-green">call</span> +91 9922122862</p>
-                    <p><span class="material-symbols-rounded icon-mini text-blue">mail</span> rainbowpreschool@gmail.com
-                    </p>
+
+                <div class="footer-links-col">
+                    <h4>Contact &amp; Campus</h4>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <span class="material-symbols-rounded text-pink">location_on</span>
+                            <span>58, Sahara Nagar, Solapur, Maharashtra 413001</span>
+                        </li>
+                        <li>
+                            <span class="material-symbols-rounded text-green">call</span>
+                            <a href="tel:+919922122862">+91 99221 22862</a>
+                        </li>
+                        <li>
+                            <span class="material-symbols-rounded text-blue">mail</span>
+                            <a href="mailto:rainbowpreschool@gmail.com">rainbowpreschool@gmail.com</a>
+                        </li>
+                    </ul>
                 </div>
-                <div class="footer-col">
-                    <h4>Operating Hours</h4>
-                    <p>Monday - Friday: 9:00 AM - 1:00 PM</p>
-                    <p>Saturday: 9:00 AM - 12:00 PM</p>
-                    <p>Sunday: Closed</p>
+
+                <div class="footer-links-col">
+                    <h4>School Hours</h4>
+                    <ul class="footer-hours-list">
+                        <li><span>Mon – Fri</span><strong>9:00 AM – 1:00 PM</strong></li>
+                        <li><span>Saturday</span><strong>9:00 AM – 12:00 PM</strong></li>
+                        <li><span>Extended Care</span><strong>Until 4:00 PM</strong></li>
+                        <li><span>Sunday</span><strong>Closed</strong></li>
+                    </ul>
                 </div>
-                <div class="footer-col" style="border-radius: 10px; overflow: hidden; min-height: 150px;">
-                    <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3802.3107015242995!2d75.92457809999999!3d17.6354375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc5db3630e44c35%3A0x68fd35501fb4b306!2sBIJAPURE!5e0!3m2!1sen!2sin!4v1714307567890!5m2!1sen!2sin" 
-                        width="100%" 
-                        height="100%" 
-                        style="border:0; min-height: 150px;" 
-                        allowfullscreen="" 
-                        loading="lazy" 
-                        referrerpolicy="no-referrer-when-downgrade">
+
+                <div class="footer-map-col">
+                    <iframe
+                        title="Rainbow Preschool Location Map"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3802.3107015242995!2d75.92457809999999!3d17.6354375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc5db3630e44c35%3A0x68fd35501fb4b306!2sBIJAPURE!5e0!3m2!1sen!2sin!4v1714307567890!5m2!1sen!2sin"
+                        width="100%" height="180" style="border:0;" allowfullscreen=""
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade">
                     </iframe>
                 </div>
             </div>
-            <div class="footer-bottom">
-                &copy; <span id="year"></span> Rainbow Preschool. All rights reserved.
+
+            <div class="editorial-footer-bottom">
+                <span>&copy; <span id="year"></span> Rainbow Preschool, Solapur. All rights reserved.</span>
+                <div class="footer-quick-links">
+                    <a href="activities.html">Activity Winners</a>
+                    <a href="celebrations.html">Celebrations Archive</a>
+                    <a href="#admissions">Admissions</a>
+                </div>
             </div>
         </div>
     </footer>
 
-    <script src="script.js?v=3.4"></script>
+    <script src="script.js?v=18.0"></script>
 
 </body>
 
