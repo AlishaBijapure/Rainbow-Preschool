@@ -12,14 +12,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.getElementById('nav-links');
 
     if (menuToggle && navLinks) {
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            // Toggle icon
+        const setMenuOpen = (open) => {
+            navLinks.classList.toggle('active', open);
+            menuToggle.classList.toggle('is-open', open);
             const icon = menuToggle.querySelector('.material-symbols-rounded');
-            if (navLinks.classList.contains('active')) {
-                icon.textContent = 'close';
-            } else {
-                icon.textContent = 'menu';
+            if (icon) icon.textContent = open ? 'close' : 'menu';
+        };
+
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setMenuOpen(!navLinks.classList.contains('active'));
+        });
+
+        // Close mobile popover when tapping outside header
+        document.addEventListener('click', (e) => {
+            if (navLinks.classList.contains('active') && !e.target.closest('#header')) {
+                setMenuOpen(false);
             }
         });
     }
@@ -30,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             navLinks.classList.remove('active'); // Close mobile menu if open
             if (menuToggle) {
+                menuToggle.classList.remove('is-open');
                 const icon = menuToggle.querySelector('.material-symbols-rounded');
                 if (icon) icon.textContent = 'menu';
             }
@@ -1189,25 +1198,31 @@ function initJoyScrapbookCarousel() {
     if (!track || cards.length === 0) return;
 
     let isAutoPlaying = true;
-    let isHoveredOrTouched = false;
-    let isSectionInView = false;
+    let isDesktopHovered = false;
+    let isTouchActive = false;
     let isDragging = false;
     let dragMoved = false;
     let dragStartX = 0;
     let dragStartScroll = 0;
     let glideDir = 1;
+    let glidePos = 0;
+    let lastGlideTs = 0;
+    let pauseGlideUntil = 0;
+    let touchResumeTimer = null;
     let lbIndex = 0;
 
-    // Observe visibility so auto-glide only runs while gallery is in view
-    if ('IntersectionObserver' in window && section) {
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach((e) => {
-                isSectionInView = e.isIntersecting;
-            });
-        }, { threshold: 0.15 });
-        io.observe(section);
-    } else {
-        isSectionInView = true;
+    const supportsFineHover = Boolean(
+        window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    );
+
+    window.__pauseJoyGlideTemporarily = (ms = 750) => {
+        pauseGlideUntil = performance.now() + ms;
+    };
+
+    function isGalleryVisibleInViewport() {
+        if (!section) return true;
+        const r = section.getBoundingClientRect();
+        return r.bottom > 40 && r.top < window.innerHeight - 40;
     }
 
     function updateProgressAndSpotlight() {
@@ -1238,20 +1253,49 @@ function initJoyScrapbookCarousel() {
         });
     }
 
-    // Continuous smooth auto-glide loop
-    function autoGlideTick() {
+    // Sub-pixel-safe continuous auto-glide loop (works on Retina iOS Safari, Android Chrome & Desktop)
+    function autoGlideTick(now) {
+        if (!lastGlideTs) lastGlideTs = now;
+        const dt = Math.min(0.05, Math.max(0, (now - lastGlideTs) / 1000));
+        lastGlideTs = now;
+
         const lightboxOpen = lightbox && lightbox.classList.contains('is-open');
-        if (isAutoPlaying && isSectionInView && !isHoveredOrTouched && !isDragging && !lightboxOpen) {
+        const canGlide =
+            isAutoPlaying &&
+            !isDesktopHovered &&
+            !isTouchActive &&
+            !isDragging &&
+            !lightboxOpen &&
+            now >= pauseGlideUntil &&
+            isGalleryVisibleInViewport();
+
+        if (canGlide) {
             const maxScroll = track.scrollWidth - track.clientWidth;
             if (maxScroll > 10) {
-                track.scrollLeft += 0.9 * glideDir;
-                if (track.scrollLeft >= maxScroll - 2) {
+                // Keep float accumulator in sync if external scroll happened
+                if (Math.abs(glidePos - track.scrollLeft) > 6) {
+                    glidePos = track.scrollLeft;
+                }
+                const speedPxPerSec = 58; // Smooth steady ~58px/sec on all refresh rates (60Hz/120Hz)
+                glidePos += speedPxPerSec * dt * glideDir;
+
+                if (glidePos >= maxScroll - 1) {
+                    glidePos = maxScroll - 1;
                     glideDir = -1;
-                } else if (track.scrollLeft <= 2) {
+                } else if (glidePos <= 1) {
+                    glidePos = 1;
                     glideDir = 1;
                 }
+
+                const targetInt = Math.round(glidePos);
+                if (track.scrollLeft !== targetInt) {
+                    track.scrollLeft = targetInt;
+                }
             }
+        } else {
+            glidePos = track.scrollLeft;
         }
+
         requestAnimationFrame(autoGlideTick);
     }
     requestAnimationFrame(autoGlideTick);
@@ -1260,17 +1304,37 @@ function initJoyScrapbookCarousel() {
     window.addEventListener('resize', updateProgressAndSpotlight);
     setTimeout(updateProgressAndSpotlight, 200);
 
-    // Pause auto-glide on hover / touch
-    track.addEventListener('mouseenter', () => { isHoveredOrTouched = true; });
-    track.addEventListener('mouseleave', () => {
-        isHoveredOrTouched = false;
-        isDragging = false;
-        track.classList.remove('is-dragging');
-    });
-    track.addEventListener('touchstart', () => { isHoveredOrTouched = true; }, { passive: true });
-    track.addEventListener('touchend', () => {
-        setTimeout(() => { isHoveredOrTouched = false; }, 1200);
+    // Only bind mouseenter/mouseleave on genuine fine-pointer desktop devices (prevents sticky hover freeze on phones!)
+    if (supportsFineHover) {
+        track.addEventListener('mouseenter', () => { isDesktopHovered = true; });
+        track.addEventListener('mouseleave', () => {
+            isDesktopHovered = false;
+            isDragging = false;
+            track.classList.remove('is-dragging');
+        });
+    }
+
+    // Touch handling on phones: always release on touchend, touchcancel, OR safety timeout
+    const releaseTouchHold = (delayMs = 900) => {
+        clearTimeout(touchResumeTimer);
+        touchResumeTimer = setTimeout(() => {
+            isTouchActive = false;
+            glidePos = track.scrollLeft;
+        }, delayMs);
+    };
+
+    track.addEventListener('touchstart', () => {
+        isTouchActive = true;
+        clearTimeout(touchResumeTimer);
+        // Safety release in case browser hijacks gesture for vertical scroll without firing touchend
+        touchResumeTimer = setTimeout(() => {
+            isTouchActive = false;
+            glidePos = track.scrollLeft;
+        }, 2200);
     }, { passive: true });
+
+    track.addEventListener('touchend', () => releaseTouchHold(900), { passive: true });
+    track.addEventListener('touchcancel', () => releaseTouchHold(400), { passive: true });
 
     // Mouse Drag-to-Swipe
     track.addEventListener('mousedown', (e) => {

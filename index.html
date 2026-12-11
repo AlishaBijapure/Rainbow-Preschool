@@ -64,7 +64,7 @@
         rel="stylesheet" />
 
 
-    <link rel="stylesheet" href="styles.css?v=20.0">
+    <link rel="stylesheet" href="styles.css?v=21.0">
 </head>
 
 <body>
@@ -561,6 +561,7 @@
             function scrollGallery(direction) {
                 const carousel = document.getElementById('galleryCarousel');
                 if (!carousel) return;
+                if (window.__pauseJoyGlideTemporarily) window.__pauseJoyGlideTemporarily(750);
                 const scrollAmount = carousel.offsetWidth * 0.72;
                 carousel.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
             }
@@ -839,7 +840,7 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20.0"></script>
+    <script src="script.js?v=21.0"></script>
 
 </body>
 

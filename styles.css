@@ -2160,39 +2160,115 @@ html.story-locked .scroll-story button {
 
 @media (max-width: 1060px) {
     #header .mobile-menu-toggle {
-        display: inline-flex;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: #ffffff;
+        border: 1.5px solid rgba(15, 23, 42, 0.12);
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        color: #0f172a;
+        padding: 0;
+        transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    #header .mobile-menu-toggle .material-symbols-rounded {
+        font-size: 1.45rem;
+    }
+
+    #header .mobile-menu-toggle.is-open {
+        background: #0f172a;
+        border-color: #0f172a;
+        color: #ffffff;
+    }
+
+    #header #nav-links {
+        display: none !important;
+        position: absolute !important;
+        top: calc(100% + 10px) !important;
+        right: 14px !important;
+        left: auto !important;
+        width: min(320px, calc(100vw - 28px)) !important;
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px !important;
+        padding: 18px 14px 14px !important;
+        border-radius: 24px !important;
+        border: 1.5px solid rgba(15, 23, 42, 0.1) !important;
+        box-shadow:
+            0 24px 60px rgba(15, 23, 42, 0.22),
+            0 4px 16px rgba(15, 23, 42, 0.08) !important;
+        overflow: hidden;
+        z-index: 1005;
+    }
+
+    #header #nav-links::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--orange), var(--yellow), var(--green), var(--blue), var(--purple));
+    }
+
+    #header #nav-links.active {
+        display: grid !important;
+        animation: navPopoverIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes navPopoverIn {
+        from {
+            opacity: 0;
+            transform: translateY(-8px) scale(0.96);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    #header #nav-links a:not(.nav-cta) {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 11px 10px !important;
+        border-radius: 14px !important;
+        background: #f8fafc !important;
+        border: 1px solid #e2e8f0 !important;
+        color: #0f172a !important;
+        font-size: 0.86rem !important;
+        font-weight: 800 !important;
+        text-align: center !important;
+        display: flex !important;
         align-items: center;
         justify-content: center;
     }
 
-    #header #nav-links {
-        display: none;
-        position: absolute;
-        top: calc(100% + 8px);
-        right: 16px;
-        left: 16px;
-        background: rgba(255, 255, 255, 0.98);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        flex-direction: column;
-        align-items: stretch;
-        padding: 16px;
-        border-radius: 22px;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        box-shadow: 0 24px 52px rgba(15, 23, 42, 0.14);
-        gap: 6px;
+    #header #nav-links a:not(.nav-cta):active,
+    #header #nav-links a:not(.nav-cta):hover {
+        background: #eef2f6 !important;
+        border-color: #cbd5e1 !important;
     }
 
-    #header #nav-links.active {
-        display: flex;
+    /* 7th link spans full row so 2-column grid stays perfectly symmetrical */
+    #header #nav-links a:not(.nav-cta):nth-child(7) {
+        grid-column: 1 / -1;
     }
 
-    #header #nav-links a:not(.nav-cta),
     #header #nav-links a.nav-cta {
-        width: 100%;
-        margin: 0;
-        text-align: center;
-        padding: 11px 16px;
+        grid-column: 1 / -1;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 4px 0 0 !important;
+        padding: 12px 16px !important;
+        border-radius: 14px !important;
+        text-align: center !important;
+        font-size: 0.9rem !important;
     }
 }
 
