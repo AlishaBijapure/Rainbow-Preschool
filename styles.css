@@ -2037,7 +2037,25 @@ html.story-locked body {
     overflow: hidden !important;
     height: 100vh !important;
     height: 100svh !important;
-    overscroll-behavior: none;
+    overscroll-behavior: none !important;
+}
+
+/* iOS Safari & Android Chrome bulletproof viewport pin while in hero story */
+html.story-locked body {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+}
+
+html.story-locked .scroll-story {
+    touch-action: none;
+}
+
+html.story-locked .scroll-story a,
+html.story-locked .scroll-story button {
+    touch-action: manipulation;
 }
 
 /* Dedicated Sticky Studio Navbar — sits cleanly ABOVE the hero video (never overlaps it) */
@@ -2943,46 +2961,159 @@ html.story-locked body {
     .scroll-story {
         height: calc(100vh - 60px);
         height: calc(100svh - 60px);
+        height: calc(100dvh - 60px);
     }
 
     .pos-top-left {
-        top: 16px;
-        left: 14px;
-        right: 14px;
+        top: 12px;
+        left: 12px;
+        right: 12px;
         width: auto !important;
     }
 
     .pos-bottom-left,
     .pos-bottom-right {
-        bottom: 104px;
-        left: 14px;
-        right: 14px;
+        bottom: 92px;
+        left: 12px;
+        right: 12px;
         width: auto !important;
     }
 
+    /* Compact Hero card at top of mobile screen so 3D Rainbow text & waving kids stay uncovered */
     .hero-dock {
-        top: 16px;
-        right: 14px;
-        left: auto;
+        top: 12px;
+        left: 12px;
+        right: 12px;
         bottom: auto;
-        width: min(290px, calc(100vw - 28px));
+        width: auto;
+        padding: 12px 15px;
+        border-radius: 20px;
+        gap: 10px;
+    }
+
+    .hero-dock-copy p {
+        font-size: 0.84rem;
+        line-height: 1.35;
+    }
+
+    .hero-dock-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .btn-compact {
+        padding: 8px 16px !important;
+        font-size: 0.82rem !important;
+    }
+
+    .btn-scroll-hint {
+        padding: 8px 13px;
+        font-size: 0.8rem;
+    }
+
+    /* Compact mobile cards so center 3D scene stays generously visible */
+    .panel-usp,
+    .panel-narrow,
+    .panel-quote,
+    .panel-program,
+    .panel-timeline {
+        padding: 14px 16px;
+        border-radius: 20px;
+    }
+
+    .vision-eyebrow {
+        font-size: 0.65rem;
+        margin-bottom: 4px;
+    }
+
+    .vision-heading {
+        font-size: 1.18rem;
+        margin-bottom: 6px;
+    }
+
+    .vision-body,
+    .panel-quote blockquote {
+        font-size: 0.83rem;
+        line-height: 1.42;
+    }
+
+    .usp-mini-list {
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .usp-mini-item {
+        padding: 7px 10px;
+        gap: 9px;
+        border-radius: 12px;
+    }
+
+    .usp-mini-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+    }
+
+    .usp-mini-icon .material-symbols-rounded {
+        font-size: 1.05rem;
+    }
+
+    .usp-mini-item h3 {
+        font-size: 0.85rem;
+    }
+
+    .usp-mini-item p {
+        font-size: 0.75rem;
+    }
+
+    .vision-timeline {
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .vt-row {
+        padding: 7px 10px;
+        gap: 9px;
+    }
+
+    .vt-time {
+        font-size: 0.7rem;
+        padding: 3px 8px;
+    }
+
+    .vt-name {
+        font-size: 0.81rem;
     }
 
     .programs-pill-bar {
-        top: 14px;
+        top: 12px;
         max-width: calc(100vw - 24px);
         overflow-x: auto;
-        padding: 6px 12px;
-        gap: 8px;
+        padding: 5px 10px;
+        gap: 6px;
     }
 
     .programs-bar-label {
         display: none;
     }
 
+    .prog-step {
+        font-size: 0.74rem;
+        padding: 4px 10px;
+    }
+
+    .scroll-prompt-pill {
+        bottom: 50px;
+        padding: 7px 14px 7px 11px;
+        font-size: 0.76rem;
+        gap: 8px;
+        max-width: calc(100vw - 24px);
+    }
+
     .story-progress {
-        gap: 12px;
-        padding: 8px 16px 11px;
+        bottom: 10px;
+        gap: 11px;
+        padding: 7px 15px 10px;
     }
 
     .story-dot span {

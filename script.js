@@ -514,7 +514,7 @@ function escapeHtml(unsafe) {
         .replace(/'/g, "&#039;");
 }
 
-// Step-Triggered Cinematic Video Story (Welcome -> Why Us -> About -> Playgroup -> Nursery -> LKG -> UKG -> Daily Life)
+// Step-Triggered Cinematic Video Story — Unified Desktop, Laptop & Mobile Engine
 function initScrollStory() {
     const story = document.getElementById('scroll-story');
     const video = document.getElementById('scrollStoryVideo');
@@ -530,18 +530,27 @@ function initScrollStory() {
 
     if (!story || !video || beats.length === 0) return;
 
+    // Enforce strict inline + muted playback for iOS Safari & Android Chrome
     video.muted = true;
+    video.defaultMuted = true;
     video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+
+    const isCoarsePointer = Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const verb = isCoarsePointer ? 'Swipe up' : 'Scroll to continue';
+    const exitVerb = isCoarsePointer ? 'Swipe up' : 'Scroll down';
 
     const STOPS = [
-        { index: 0, time: 0.05, label: 'Welcome', prompt: 'Scroll to continue · <strong>Why Choose Us</strong>', rate: 1.50 },
-        { index: 1, time: 4.45, label: 'Why Us', prompt: 'Scroll to continue · <strong>About Us</strong>', rate: 1.95 },
-        { index: 2, time: 7.65, label: 'About', prompt: 'Scroll to continue · <strong>Playgroup</strong>', rate: 1.70 },
-        { index: 3, time: 9.35, label: 'Playgroup', prompt: 'Scroll to continue · <strong>Nursery</strong>', rate: 1.30 },
-        { index: 4, time: 10.30, label: 'Nursery', prompt: 'Scroll to continue · <strong>LKG</strong>', rate: 1.12 },
-        { index: 5, time: 11.30, label: 'LKG', prompt: 'Scroll to continue · <strong>UKG</strong>', rate: 1.12 },
-        { index: 6, time: 12.20, label: 'UKG', prompt: 'Scroll to continue · <strong>Daily Life</strong>', rate: 1.12 },
-        { index: 7, time: 14.80, label: 'Daily Life', prompt: 'Scroll down · <strong>Explore Campus</strong>', rate: 1.55 }
+        { index: 0, time: 0.05, label: 'Welcome',    prompt: `${verb} · <strong>Why Choose Us</strong>`, rate: 1.45, mobileRate: 1.30 },
+        { index: 1, time: 4.45, label: 'Why Us',     prompt: `${verb} · <strong>About Us</strong>`,      rate: 1.95, mobileRate: 1.45 },
+        { index: 2, time: 7.65, label: 'About',      prompt: `${verb} · <strong>Playgroup</strong>`,     rate: 1.70, mobileRate: 1.35 },
+        { index: 3, time: 9.35, label: 'Playgroup',  prompt: `${verb} · <strong>Nursery</strong>`,       rate: 1.30, mobileRate: 1.15 },
+        { index: 4, time: 10.30, label: 'Nursery',   prompt: `${verb} · <strong>LKG</strong>`,           rate: 1.12, mobileRate: 1.05 },
+        { index: 5, time: 11.30, label: 'LKG',       prompt: `${verb} · <strong>UKG</strong>`,           rate: 1.12, mobileRate: 1.05 },
+        { index: 6, time: 12.20, label: 'UKG',       prompt: `${verb} · <strong>Daily Life</strong>`,    rate: 1.12, mobileRate: 1.05 },
+        { index: 7, time: 14.80, label: 'Daily Life', prompt: `${exitVerb} · <strong>Explore Campus</strong>`, rate: 1.55, mobileRate: 1.30 }
     ];
 
     let videoDuration = 15.0;
@@ -550,15 +559,25 @@ function initScrollStory() {
     let isStoryLocked = false;
     let isTransitioning = false;
     let rafId = null;
+    let forwardPollId = null;
+    let activeForward = null;
     let promptTimer = null;
     let cooldownUntil = 0;
+    let mobileVideoUnlocked = false;
 
-    // Trackpad gesture accumulator & inertia-tail filter
+    // Desktop trackpad gesture accumulator & inertia-tail filter
     let wheelAccum = 0;
     let lastWheelTs = 0;
     let lastWheelAbs = 0;
     let ignoreInertiaTail = false;
+
+    // Mobile touch gesture tracking (keeps preventDefault active for entire finger drag!)
+    let touchStartX = null;
     let touchStartY = null;
+    let touchLatestX = null;
+    let touchLatestY = null;
+    let touchOnControl = false;
+
     let wasScrolledDown = !startAtTop;
     let returnedToTopAt = 0;
 
@@ -579,6 +598,15 @@ function initScrollStory() {
 
     if (startAtTop) {
         lockStory();
+    }
+
+    // Prime mobile video decoder on first genuine user gesture (touchend / click)
+    function unlockMobileVideoOnce() {
+        if (mobileVideoUnlocked) return;
+        mobileVideoUnlocked = true;
+        if (video.readyState === 0) {
+            video.load();
+        }
     }
 
     const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -642,9 +670,14 @@ function initScrollStory() {
     }
 
     function cancelActivePlayback() {
+        activeForward = null;
         if (rafId) {
             cancelAnimationFrame(rafId);
             rafId = null;
+        }
+        if (forwardPollId) {
+            clearInterval(forwardPollId);
+            forwardPollId = null;
         }
         if (!video.paused) {
             video.pause();
@@ -654,19 +687,24 @@ function initScrollStory() {
     function finishArrival(targetIndex) {
         cancelActivePlayback();
         const targetTime = Math.min(STOPS[targetIndex].time, Math.max(0, videoDuration - 0.04));
-        if (video.readyState >= 1 && Math.abs(video.currentTime - targetTime) > 0.03) {
-            video.currentTime = targetTime;
+        try {
+            if (video.readyState >= 1 && Math.abs(video.currentTime - targetTime) > 0.03) {
+                video.currentTime = targetTime;
+            }
+        } catch (_) {
+            // Ignore seek race if metadata still settling
         }
         updateProgressUI(targetTime);
         currentStop = targetIndex;
         isTransitioning = false;
-        cooldownUntil = performance.now() + 130;
+        cooldownUntil = performance.now() + 140;
         showStopPanels(targetIndex, true);
     }
 
     function animateReverseOrFallback(startTime, targetTime, targetIndex, baseDurationMs) {
         const startTs = performance.now();
         let preRevealed = false;
+        let lastSeekTs = 0;
 
         function step(now) {
             const elapsed = now - startTs;
@@ -674,12 +712,21 @@ function initScrollStory() {
             const eased = easeInOutCubic(rawT);
             const nextTime = startTime + (targetTime - startTime) * eased;
 
-            if (video.readyState >= 2 && Math.abs(video.currentTime - nextTime) > 0.015) {
-                video.currentTime = nextTime;
+            // Avoid flooding mobile hardware H.264 decoder seek queue
+            if (
+                video.readyState >= 1 &&
+                !video.seeking &&
+                now - lastSeekTs >= (isCoarsePointer ? 48 : 16) &&
+                Math.abs(video.currentTime - nextTime) > 0.02
+            ) {
+                lastSeekTs = now;
+                try {
+                    video.currentTime = nextTime;
+                } catch (_) {}
             }
             updateProgressUI(nextTime);
 
-            if (!preRevealed && rawT >= 0.88) {
+            if (!preRevealed && rawT >= 0.86) {
                 preRevealed = true;
                 showStopPanels(targetIndex, false);
                 if (promptPill) promptPill.classList.remove('is-visible');
@@ -695,6 +742,56 @@ function initScrollStory() {
         rafId = requestAnimationFrame(step);
     }
 
+    // Shared forward-playback inspector invoked by rAF + timeupdate + 35ms interval
+    // Guarantees the video ALWAYS stops at every stop timestamp on mobile & desktop!
+    function evaluateForwardStop() {
+        if (!activeForward) return;
+
+        const { targetTime, targetIndex, baseRate } = activeForward;
+        const now = performance.now();
+        const nowTime = video.currentTime;
+        const remaining = targetTime - nowTime;
+
+        updateProgressUI(nowTime);
+
+        if (Math.abs(nowTime - activeForward.lastObservedTime) > 0.005) {
+            activeForward.lastObservedTime = nowTime;
+            activeForward.lastAdvanceTs = now;
+        }
+
+        // Cushion smoothly down to native 1.0x near arrival
+        if (!isCoarsePointer && baseRate > 1.0 && remaining <= 0.28 && remaining > 0.03) {
+            const t = remaining / 0.28;
+            try {
+                video.playbackRate = 1.0 + (baseRate - 1.0) * t;
+            } catch (_) {}
+        }
+
+        // Pre-reveal glass card slightly before camera comes to rest
+        if (!activeForward.preRevealed && remaining <= 0.22) {
+            activeForward.preRevealed = true;
+            showStopPanels(targetIndex, false);
+            if (promptPill) promptPill.classList.remove('is-visible');
+        }
+
+        // Reached target stop timestamp -> pause immediately and show texts!
+        if (remaining <= 0.035 || video.ended) {
+            finishArrival(targetIndex);
+            return;
+        }
+
+        // Mobile Low-Power-Mode / decoder stall recovery: if video paused or stalled >550ms mid-flight, finish via smooth tween
+        if (now - activeForward.startedAt > 550 && (video.paused || now - activeForward.lastAdvanceTs > 550)) {
+            const resumeFrom = Number.isFinite(nowTime) ? nowTime : STOPS[currentStop].time;
+            const remSec = Math.max(0.1, targetTime - resumeFrom);
+            cancelActivePlayback();
+            animateReverseOrFallback(resumeFrom, targetTime, targetIndex, Math.min(1800, Math.max(550, (remSec / baseRate) * 1000)));
+        }
+    }
+
+    // Native media-thread backup listener (fires on iOS/Android even when rAF is throttled!)
+    video.addEventListener('timeupdate', evaluateForwardStop);
+
     function goToStop(targetIndex) {
         if (targetIndex < 0 || targetIndex >= STOPS.length) return;
         if (isTransitioning || targetIndex === currentStop) return;
@@ -708,7 +805,6 @@ function initScrollStory() {
         const startTime = video.readyState >= 1 ? video.currentTime : STOPS[fromIndex].time;
         const deltaSec = targetTime - startTime;
 
-        // Keep top "Our Programs" pill bar smoothly visible when gliding between Playgroup -> Nursery -> LKG -> UKG
         const stayInPrograms = fromIndex >= 3 && fromIndex <= 6 && targetIndex >= 3 && targetIndex <= 6;
         hideStopPanels(stayInPrograms);
         setActiveIndicators(targetIndex);
@@ -718,55 +814,63 @@ function initScrollStory() {
             return;
         }
 
-        // Forward movement: native hardware-decoded playback >= 1.0x for high-FPS fluid motion
         if (deltaSec > 0) {
-            const multiJumpRate = Math.min(2.6, Math.max(targetStop.rate, deltaSec / 1.9));
-            const baseRate = Math.abs(targetIndex - fromIndex) > 1 ? multiJumpRate : targetStop.rate;
-            let preRevealed = false;
+            const preferredRate = isCoarsePointer ? targetStop.mobileRate : targetStop.rate;
+            const multiJumpRate = Math.min(isCoarsePointer ? 1.85 : 2.6, Math.max(preferredRate, deltaSec / 1.9));
+            const baseRate = Math.abs(targetIndex - fromIndex) > 1 ? multiJumpRate : preferredRate;
 
-            video.playbackRate = baseRate;
+            const now = performance.now();
+            activeForward = {
+                targetTime,
+                targetIndex,
+                baseRate,
+                preRevealed: false,
+                startedAt: now,
+                lastObservedTime: startTime,
+                lastAdvanceTs: now
+            };
+
+            video.muted = true;
             const playPromise = video.play();
 
-            const monitorForward = () => {
-                const nowTime = video.currentTime;
-                const remaining = targetTime - nowTime;
-                updateProgressUI(nowTime);
+            // Apply playbackRate both before and after play() resolves (required on mobile WebKit/Blink)
+            try {
+                video.playbackRate = baseRate;
+            } catch (_) {}
 
-                // Cushion smoothly down to native 1.0x (never sub-1.0x choppy slow-mo!)
-                if (baseRate > 1.0 && remaining <= 0.30 && remaining > 0.02) {
-                    const t = remaining / 0.30;
-                    video.playbackRate = 1.0 + (baseRate - 1.0) * t;
+            const rafLoop = () => {
+                if (!activeForward) return;
+                evaluateForwardStop();
+                if (activeForward) {
+                    rafId = requestAnimationFrame(rafLoop);
                 }
-
-                // Materialize glass card smoothly right as camera glides into frame
-                if (!preRevealed && remaining <= 0.24) {
-                    preRevealed = true;
-                    showStopPanels(targetIndex, false);
-                    if (promptPill) promptPill.classList.remove('is-visible');
-                }
-
-                if (remaining <= 0.025 || video.ended) {
-                    finishArrival(targetIndex);
-                    return;
-                }
-
-                rafId = requestAnimationFrame(monitorForward);
             };
+
+            // 35ms interval backup ensures exact stop even if mobile throttles rAF
+            forwardPollId = setInterval(evaluateForwardStop, 35);
 
             if (playPromise && typeof playPromise.then === 'function') {
                 playPromise
                     .then(() => {
-                        rafId = requestAnimationFrame(monitorForward);
+                        mobileVideoUnlocked = true;
+                        if (!activeForward) return;
+                        try {
+                            video.playbackRate = baseRate;
+                        } catch (_) {}
+                        evaluateForwardStop();
+                        if (activeForward) {
+                            rafId = requestAnimationFrame(rafLoop);
+                        }
                     })
                     .catch(() => {
+                        cancelActivePlayback();
                         const fallbackMs = Math.min(2200, Math.max(850, (deltaSec / baseRate) * 1000));
                         animateReverseOrFallback(startTime, targetTime, targetIndex, fallbackMs);
                     });
             } else {
-                rafId = requestAnimationFrame(monitorForward);
+                rafId = requestAnimationFrame(rafLoop);
             }
         } else {
-            // Reverse movement (scrolling up): crisp, responsive tween back to previous stop
             const reverseMs = Math.min(1450, Math.max(750, Math.abs(deltaSec) * 340));
             animateReverseOrFallback(startTime, targetTime, targetIndex, reverseMs);
         }
@@ -795,7 +899,7 @@ function initScrollStory() {
         wasScrolledDown = !atTop;
     }, { passive: true });
 
-    // Wheel / Trackpad handler — keeps video 100% pinned while locked
+    // Desktop / Laptop Wheel & Trackpad handler
     window.addEventListener('wheel', (e) => {
         const dy = e.deltaY;
         const now = performance.now();
@@ -806,12 +910,10 @@ function initScrollStory() {
             wheelAccum = 0;
             ignoreInertiaTail = false;
         } else if (ignoreInertiaTail && absDy > lastWheelAbs + 5) {
-            // User pushed fingers again -> new intentional swipe
             ignoreInertiaTail = false;
             wheelAccum = 0;
         }
 
-        // Reset accumulator if scroll direction reversed
         if ((dy > 0 && wheelAccum < 0) || (dy < 0 && wheelAccum > 0)) {
             wheelAccum = 0;
         }
@@ -841,8 +943,12 @@ function initScrollStory() {
                     ignoreInertiaTail = true;
                     goToStop(currentStop + 1);
                 } else {
-                    // Finished final stop (Daily Life) -> unlock & release smoothly down the page!
                     unlockStory();
+                    requestAnimationFrame(() => {
+                        if (window.scrollY < 4) {
+                            window.scrollBy({ top: Math.max(96, dy), behavior: 'smooth' });
+                        }
+                    });
                 }
                 return;
             }
@@ -857,12 +963,10 @@ function initScrollStory() {
                 return;
             }
 
-            // Swallow sub-threshold ticks too so page NEVER drifts even 1px while locked
             e.preventDefault();
             return;
         }
 
-        // Not locked: check if user scrolled back to very top and wants to re-enter story upwards
         if (window.scrollY <= 6 && dy < 0) {
             e.preventDefault();
             if (now - returnedToTopAt < 320) return;
@@ -878,45 +982,89 @@ function initScrollStory() {
         }
     }, { passive: false });
 
-    // Touch swipe support for mobile / tablet
-    story.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-            touchStartY = e.touches[0].clientY;
-        }
+    // Mobile & Tablet Touch Swipe Engine
+    // 1) Blocks ALL native touch-scrolling during locked chapters (never drops preventDefault mid-swipe)
+    // 2) Fires goToStop inside touchend (a valid browser User Activation gesture so mobile video.play() ALWAYS succeeds!)
+    window.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        const target = e.target;
+        touchOnControl = Boolean(target && target.closest && target.closest('a, button, input, select, textarea, #nav-links.active'));
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchLatestX = touchStartX;
+        touchLatestY = touchStartY;
     }, { passive: true });
 
-    story.addEventListener('touchmove', (e) => {
-        if (touchStartY === null) return;
-        const dy = touchStartY - e.touches[0].clientY;
+    window.addEventListener('touchmove', (e) => {
+        if (touchStartY === null || e.touches.length !== 1) return;
+        touchLatestX = e.touches[0].clientX;
+        touchLatestY = e.touches[0].clientY;
+
+        const dy = touchStartY - touchLatestY;
 
         if (isStoryLocked) {
-            if (dy > 0 && currentStop === STOPS.length - 1 && !isTransitioning && performance.now() >= cooldownUntil) {
-                // At Daily Life swiping up (scrolling down) -> unlock into rest of site
-                touchStartY = null;
-                unlockStory();
-                return;
-            }
+            // Allow scrolling inside an open mobile nav menu if needed, block all page scrolling otherwise
+            if (e.target && e.target.closest && e.target.closest('#nav-links.active')) return;
             e.preventDefault();
-            if (isTransitioning || performance.now() < cooldownUntil || Math.abs(dy) < 24) return;
+            return;
+        }
+
+        // Re-entering story from top of page when swiping down
+        if (window.scrollY <= 6 && dy < -10 && Math.abs(dy) > Math.abs(touchStartX - touchLatestX)) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+
+    window.addEventListener('touchend', () => {
+        unlockMobileVideoOnce();
+
+        if (touchStartY === null || touchLatestY === null) {
             touchStartY = null;
-            if (dy > 0 && currentStop < STOPS.length - 1) {
-                goToStop(currentStop + 1);
-            } else if (dy < 0 && currentStop > 0) {
-                goToStop(currentStop - 1);
+            return;
+        }
+
+        const dy = touchStartY - touchLatestY;
+        const dx = (touchStartX || 0) - (touchLatestX || 0);
+        const wasControlTap = touchOnControl && Math.abs(dy) < 14 && Math.abs(dx) < 14;
+
+        touchStartX = null;
+        touchStartY = null;
+        touchLatestX = null;
+        touchLatestY = null;
+        touchOnControl = false;
+
+        if (wasControlTap) return;
+        if (Math.abs(dy) < 22 || Math.abs(dy) < Math.abs(dx)) return;
+
+        const now = performance.now();
+
+        if (isStoryLocked) {
+            if (isTransitioning || now < cooldownUntil) return;
+
+            if (dy > 0) {
+                // Swiped UP (scroll down to next chapter)
+                if (currentStop < STOPS.length - 1) {
+                    goToStop(currentStop + 1);
+                } else {
+                    releaseDownToPage();
+                }
+            } else if (dy < 0) {
+                // Swiped DOWN (scroll up to previous chapter)
+                if (currentStop > 0) {
+                    goToStop(currentStop - 1);
+                }
             }
             return;
         }
 
-        // Re-lock when swiping down at top of page
-        if (window.scrollY <= 6 && dy < -24 && performance.now() - returnedToTopAt >= 320) {
-            e.preventDefault();
-            touchStartY = null;
+        // Unlocked at top of page & swiped DOWN -> re-lock into Daily Life / UKG
+        if (window.scrollY <= 8 && dy < -26 && now - returnedToTopAt >= 280) {
             lockStory();
             if (currentStop > 0) {
                 goToStop(currentStop - 1);
             }
         }
-    }, { passive: false });
+    }, { passive: true });
 
     // Keyboard navigation (ArrowDown / ArrowUp / PageDown / Space)
     window.addEventListener('keydown', (e) => {
@@ -950,9 +1098,10 @@ function initScrollStory() {
         }
     });
 
-    // Clickable "Scroll to continue" / "Scroll Story" buttons
+    // Clickable "Swipe / Scroll to continue" & "Scroll Story" buttons
     nextStopButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
+            unlockMobileVideoOnce();
             if (isTransitioning) return;
             if (currentStop < STOPS.length - 1) {
                 lockStory();
@@ -966,19 +1115,22 @@ function initScrollStory() {
     // Clickable chapter rail dots & program stage pills
     stopJumpButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
+            unlockMobileVideoOnce();
             const idx = Number(btn.dataset.stopBtn);
             lockStory();
             goToStop(idx);
         });
     });
 
-    // Sync initial video metadata & starting frame
+    // Sync initial video metadata & paint opening frame on mobile + desktop
     const applyInitialState = () => {
         if (Number.isFinite(video.duration) && video.duration > 0) {
             videoDuration = video.duration;
         }
         const initTime = Math.min(STOPS[currentStop].time, Math.max(0, videoDuration - 0.04));
-        video.currentTime = initTime;
+        try {
+            video.currentTime = initTime;
+        } catch (_) {}
         updateProgressUI(initTime);
         showStopPanels(currentStop, false);
     };
@@ -987,7 +1139,9 @@ function initScrollStory() {
         applyInitialState();
     } else {
         video.addEventListener('loadedmetadata', applyInitialState, { once: true });
+        video.addEventListener('loadeddata', applyInitialState, { once: true });
         showStopPanels(currentStop, false);
+        video.load();
     }
 
     // Expose controller for navbar anchor jumps
@@ -1002,9 +1156,11 @@ function initScrollStory() {
             currentStop = STOPS.length - 1;
             unlockStory();
             const endTime = Math.min(STOPS[currentStop].time, Math.max(0, videoDuration - 0.04));
-            if (video.readyState >= 1) {
-                video.currentTime = endTime;
-            }
+            try {
+                if (video.readyState >= 1) {
+                    video.currentTime = endTime;
+                }
+            } catch (_) {}
             updateProgressUI(endTime);
             showStopPanels(currentStop, false);
         }
